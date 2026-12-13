@@ -74,12 +74,14 @@
   }
 
   const VALID_OPTS = new Set(['A', 'B', 'C', 'D']);
+  const DISPLAY_KEYS = ['A', 'B', 'C', 'D'];
+  const PINNED_D_OPT_RX = /(cả\s*[23]\s*(đáp án|phương án)|tất cả.*đều\s*(đúng|sai)|đáp án\s*(trên|kia)\s*đều|có\s*\d+\s*phát biểu\s*(đúng|sai))/i;
   const FONT_STEPS = [90, 100, 115, 125, 135, 150];
   const DEFAULT_FONT_SCALE = 115;
 
   function sanitizeStateObj(raw, strict) {
     if (!isPlainObject(raw)) return { ok: false, error: 'Dữ liệu phải là JSON object.' };
-    const knownKeys = ['answers', 'locked', 'bookmarks', 'examHistory', 'fcRatings', 'theme', 'keyMode', 'fontScale', 'examSidebarCollapsed'];
+    const knownKeys = ['answers', 'locked', 'bookmarks', 'examHistory', 'fcRatings', 'theme', 'keyMode', 'fontScale', 'examSidebarCollapsed', 'examShuffleQ', 'examShuffleOpts'];
     if (strict && !knownKeys.some(k => Object.prototype.hasOwnProperty.call(raw, k))) {
       return { ok: false, error: 'Tệp không chứa dữ liệu sao lưu tiến độ học hợp lệ.' };
     }
@@ -143,7 +145,9 @@
     const fsNum = Number(raw.fontScale);
     const fontScale = (Number.isFinite(fsNum) && fsNum >= 90 && fsNum <= 150) ? Math.round(fsNum) : undefined;
     const examSidebarCollapsed = typeof raw.examSidebarCollapsed === 'boolean' ? raw.examSidebarCollapsed : undefined;
-    return { ok: true, data: { answers, locked, bookmarks, examHistory, fcRatings, theme, keyMode, fontScale, examSidebarCollapsed } };
+    const examShuffleQ = typeof raw.examShuffleQ === 'boolean' ? raw.examShuffleQ : undefined;
+    const examShuffleOpts = typeof raw.examShuffleOpts === 'boolean' ? raw.examShuffleOpts : undefined;
+    return { ok: true, data: { answers, locked, bookmarks, examHistory, fcRatings, theme, keyMode, fontScale, examSidebarCollapsed, examShuffleQ, examShuffleOpts } };
   }
 
   // Persistent State
@@ -157,6 +161,8 @@
           keyMode: res.data.keyMode || 'physics',
           fontScale: res.data.fontScale || DEFAULT_FONT_SCALE,
           examSidebarCollapsed: Boolean(res.data.examSidebarCollapsed),
+          examShuffleQ: res.data.examShuffleQ !== undefined ? res.data.examShuffleQ : true,
+          examShuffleOpts: res.data.examShuffleOpts !== undefined ? res.data.examShuffleOpts : true,
           answers: res.data.answers,
           locked: res.data.locked,
           bookmarks: res.data.bookmarks,
@@ -165,7 +171,7 @@
         };
       }
     } catch {}
-    return { theme: 'light', keyMode: 'physics', fontScale: DEFAULT_FONT_SCALE, examSidebarCollapsed: false, answers: {}, locked: {}, bookmarks: {}, examHistory: [], fcRatings: {} };
+    return { theme: 'light', keyMode: 'physics', fontScale: DEFAULT_FONT_SCALE, examSidebarCollapsed: false, examShuffleQ: true, examShuffleOpts: true, answers: {}, locked: {}, bookmarks: {}, examHistory: [], fcRatings: {} };
   }
 
   const state = loadState();
@@ -519,6 +525,8 @@
           if (check.data.keyMode) state.keyMode = check.data.keyMode;
           if (check.data.fontScale) state.fontScale = check.data.fontScale;
           if (check.data.examSidebarCollapsed !== undefined) state.examSidebarCollapsed = check.data.examSidebarCollapsed;
+          if (check.data.examShuffleQ !== undefined) state.examShuffleQ = check.data.examShuffleQ;
+          if (check.data.examShuffleOpts !== undefined) state.examShuffleOpts = check.data.examShuffleOpts;
           saveState();
           applyTheme();
           applyKeyModeLabel();
@@ -931,18 +939,28 @@
         </div>
       </div>` : '');
 
-    const optsHtml = ['A', 'B', 'C', 'D'].map(k => {
+    const perm = (Array.isArray(opts.optOrder) && opts.optOrder.length === 4) ? opts.optOrder : DISPLAY_KEYS;
+    const toDisp = (origK) => {
+      const i = perm.indexOf(origK);
+      return i >= 0 ? DISPLAY_KEYS[i] : origK;
+    };
+    const dispCorrect = toDisp(correctAns);
+    const dispChosen = chosen ? toDisp(chosen) : null;
+    const optShuffled = perm.some((k, i) => k !== DISPLAY_KEYS[i]);
+
+    const optsHtml = perm.map((origK, idx) => {
+      const dispK = DISPLAY_KEYS[idx];
       let cls = isOptDisabled ? 'is-locked-opt ' : '';
       if (mode === 'exam' && !isExamLocked) {
-        if (chosen === k) cls += 'selected';
+        if (chosen === origK) cls += 'selected';
       } else if (revealed) {
-        if (k === correctAns) cls += 'correct';
-        else if (chosen === k) cls += 'wrong';
+        if (origK === correctAns) cls += 'correct';
+        else if (chosen === origK) cls += 'wrong';
       }
       return `
-        <button type="button" class="opt-btn ${cls.trim()}" data-qid="${q.id}" data-opt="${k}" ${isOptDisabled ? 'disabled' : ''}>
-          <span class="opt-key">${k}</span>
-          <span>${RENDER(q.options[k])}</span>
+        <button type="button" class="opt-btn ${cls.trim()}" data-qid="${q.id}" data-opt="${origK}" data-disp-opt="${dispK}" ${isOptDisabled ? 'disabled' : ''}>
+          <span class="opt-key">${dispK}</span>
+          <span>${RENDER(q.options[origK])}</span>
         </button>`;
     }).join('');
 
@@ -974,8 +992,9 @@
     const solBoxHtml = `
       <div class="solution-box" id="sol-${mode}-${q.id.replace('.', '_')}" style="display:${solVisible ? 'block' : 'none'}">
         <div class="solution-title">
-          <span>Lời giải chi tiết · Đáp án ${correctAns}</span>
-          ${q.answer !== q.bookKey ? `<span class="badge badge-errata">Chuẩn Vật lý: ${q.answer} | In cuối SBT: ${q.bookKey}</span>` : ''}
+          <span>Lời giải chi tiết · Đáp án ${dispCorrect}</span>
+          ${optShuffled ? `<span class="badge badge-ckth" title="Thứ tự phương án đã được đảo trong lượt thi này">Đã đảo đáp án (gốc ${correctAns} → ${dispCorrect})</span>` : ''}
+          ${q.answer !== q.bookKey ? `<span class="badge badge-errata">Chuẩn Vật lý: ${toDisp(q.answer)} | In cuối SBT: ${toDisp(q.bookKey)}</span>` : ''}
         </div>
         <div>${RENDER(q.solution)}</div>
         ${coreInfo ? `<div class="video-alert-box"><strong>Điểm nhấn Video Ch.${q.chapter} [${coreInfo.time}] — ${RENDER(coreInfo.keyFormula)}:</strong> ${RENDER(coreInfo.videoNote)}</div>` : ''}
@@ -987,9 +1006,9 @@
     if (mode === 'exam') {
       const examStatusMsg = isExamLocked
         ? (chosen
-            ? (isCorrect ? `Đã khóa câu này — Chính xác (${chosen})!` : `Đã khóa câu này — Bạn chọn ${chosen}, đáp án đúng là ${correctAns}.`)
-            : `Đã bấm xem đáp án — Khóa chọn đáp án (Đáp án đúng: ${correctAns})`)
-        : (chosen ? `Đã chọn ${chosen} (còn đổi được trước khi Xem đáp án hoặc Nộp bài)` : 'Chọn A, B, C hoặc D (nếu bấm Xem đáp án sẽ bị khóa sửa)');
+            ? (isCorrect ? `Đã khóa câu này — Chính xác (${dispChosen})!` : `Đã khóa câu này — Bạn chọn ${dispChosen}, đáp án đúng là ${dispCorrect}.`)
+            : `Đã bấm xem đáp án — Khóa chọn đáp án (Đáp án đúng: ${dispCorrect})`)
+        : (chosen ? `Đã chọn ${dispChosen} (còn đổi được trước khi Xem đáp án hoặc Nộp bài)` : 'Chọn A, B, C hoặc D (nếu bấm Xem đáp án sẽ bị khóa sửa)');
       actionsFooterHtml = `
         <div class="q-actions">
           <div style="font-size:0.83rem; font-weight:700; color:${isExamLocked ? (isCorrect ? 'var(--ok)' : (isWrong ? 'var(--err)' : 'var(--warn)')) : 'var(--muted)'}">
@@ -1007,14 +1026,14 @@
       let statusCol = 'var(--muted)';
       if (chosen) {
         statusTxt = isCorrect
-          ? `Chính xác! Đáp án đúng là ${correctAns} (đã khóa sửa).`
-          : `Bạn chọn ${chosen} — Đáp án đúng là ${correctAns} (đã khóa sửa).`;
+          ? `Chính xác! Đáp án đúng là ${dispCorrect} (đã khóa sửa).`
+          : `Bạn chọn ${dispChosen} — Đáp án đúng là ${dispCorrect} (đã khóa sửa).`;
         statusCol = isCorrect ? 'var(--ok)' : 'var(--err)';
       } else if (isPracLocked) {
-        statusTxt = `Đã bấm xem đáp án (đáp án đúng: ${correctAns}) — Không được phép chọn hay sửa đáp án.`;
+        statusTxt = `Đã bấm xem đáp án (đáp án đúng: ${dispCorrect}) — Không được phép chọn hay sửa đáp án.`;
         statusCol = 'var(--warn)';
       } else if (revealed) {
-        statusTxt = `Đáp án đúng: ${correctAns}`;
+        statusTxt = `Đáp án đúng: ${dispCorrect}`;
       }
       actionsFooterHtml = `
         <div class="q-actions">
@@ -1198,7 +1217,8 @@
             examIdx,
             chosen: opt,
             flagged: Boolean(ui.exam.flags[examIdx]),
-            examLocked: Boolean(ui.exam.locked && ui.exam.locked[qid])
+            examLocked: Boolean(ui.exam.locked && ui.exam.locked[qid]),
+            optOrder: ui.exam.optOrders && ui.exam.optOrders[qid]
           });
           updateExamSidebarProgress();
         }
@@ -1219,7 +1239,8 @@
           examIdx,
           chosen: ui.exam.userAns[qid],
           flagged: Boolean(ui.exam.flags[examIdx]),
-          examLocked: true
+          examLocked: true,
+          optOrder: ui.exam.optOrders && ui.exam.optOrders[qid]
         });
         updateExamSidebarProgress();
         showToast(`Đã hiện đáp án Câu ${examIdx + 1} và khóa quyền sửa đáp án câu này.`, 'info');
@@ -1251,7 +1272,8 @@
             mode: 'review',
             examIdx,
             chosen: ui.exam.userAns[id],
-            flagged: Boolean(ui.exam.flags[examIdx])
+            flagged: Boolean(ui.exam.flags[examIdx]),
+            optOrder: ui.exam.optOrders && ui.exam.optOrders[id]
           });
         }
       });
@@ -1304,7 +1326,8 @@
           examIdx: idx,
           chosen: ui.exam.userAns[q.id],
           flagged: Boolean(ui.exam.flags[idx]),
-          examLocked: Boolean(ui.exam.locked && ui.exam.locked[q.id])
+          examLocked: Boolean(ui.exam.locked && ui.exam.locked[q.id]),
+          optOrder: ui.exam.optOrders && ui.exam.optOrders[q.id]
         });
         updateExamSidebarProgress();
       });
@@ -1327,6 +1350,14 @@
       [a[i], a[j]] = [a[j], a[i]];
     }
     return a;
+  }
+
+  function buildOptionOrder(q, doShuffle) {
+    if (!doShuffle) return DISPLAY_KEYS.slice();
+    if (PINNED_D_OPT_RX.test(String((q && q.options && q.options.D) || ''))) {
+      return [...shuffle(['A', 'B', 'C']), 'D'];
+    }
+    return shuffle(DISPLAY_KEYS);
   }
 
   function startPresetExam(presetId) {
@@ -1359,11 +1390,11 @@
     } else if (presetId === 'core40_hard') {
       title = 'Đề Nâng Cao 40 Câu Trọng Tâm — Biến Thể Khó IUH';
       mins = 60;
-      qs = shuffle(HARD_QUESTIONS);
+      qs = HARD_QUESTIONS.slice();
     } else if (presetId === 'core40') {
       title = 'Đề Thi Trọng Tâm Từ 3 Video Bài Giảng (40 câu)';
       mins = 60;
-      qs = shuffle(CORE_QUESTIONS);
+      qs = CORE_QUESTIONS.slice();
     } else if (presetId === 'core25') {
       title = 'Đề Chuẩn 25 Câu Từ Kho Trọng Tâm Video';
       mins = 45;
@@ -1379,7 +1410,7 @@
     } else if (presetId === 'starred') {
       title = 'Đề Chinh Phục Điểm 10 — Toàn Bộ Câu Sao (*)';
       mins = 40;
-      qs = shuffle(ALL_QUESTIONS.filter(q => q.starred));
+      qs = ALL_QUESTIONS.filter(q => q.starred);
     } else if (presetId === 'visual') {
       title = 'Đề Chuyên Sâu Hình Vẽ Vector (20 câu)';
       mins = 35;
@@ -1429,10 +1460,17 @@
 
   function launchExam(title, qs, mins, presetId = null) {
     ui.ckth.active = false;
+    const doShufQ = Boolean(state.examShuffleQ);
+    const doShufO = Boolean(state.examShuffleOpts);
+    const orderedQs = doShufQ ? shuffle(qs) : qs.slice();
+    const optOrders = Object.fromEntries(orderedQs.map(q => [q.id, buildOptionOrder(q, doShufO)]));
     ui.exam = {
       presetId,
       title,
-      questions: qs,
+      questions: orderedQs,
+      optOrders,
+      shuffleQ: doShufQ,
+      shuffleOpts: doShufO,
       userAns: {},
       locked: {},
       flags: {},
@@ -1452,6 +1490,12 @@
     if (!ex.submitted && (Object.keys(ex.userAns).length || Object.keys(ex.locked || {}).length)) {
       if (!confirm('Reset bài thi hiện tại về ban đầu? Mọi đáp án đang làm sẽ bị xóa.')) return;
     }
+    const doShufQ = Boolean(state.examShuffleQ);
+    const doShufO = Boolean(state.examShuffleOpts);
+    if (doShufQ) ex.questions = shuffle(ex.questions);
+    ex.optOrders = Object.fromEntries(ex.questions.map(q => [q.id, buildOptionOrder(q, doShufO)]));
+    ex.shuffleQ = doShufQ;
+    ex.shuffleOpts = doShufO;
     ex.userAns = {};
     ex.locked = {};
     ex.flags = {};
@@ -1461,7 +1505,10 @@
     startExamTicker();
     renderExamPanel();
     window.scrollTo({ top: 0, behavior: 'smooth' });
-    showToast('Đã reset đề thi — sẵn sàng làm lại từ đầu!', 'info');
+    const shufMsg = (doShufQ || doShufO)
+      ? ` & đã đảo mới ${[doShufQ ? 'câu hỏi' : '', doShufO ? 'đáp án A–D' : ''].filter(Boolean).join(' + ')}`
+      : '';
+    showToast(`Đã reset đề thi${shufMsg} — sẵn sàng làm lại từ đầu!`, 'info');
   }
 
   function fmtTime(sec) {
@@ -1735,9 +1782,24 @@
         </div>` : '';
 
       el.innerHTML = `
-        <div style="margin-bottom:18px">
+        <div style="margin-bottom:14px">
           <h2 style="margin:0 0 4px; font-size:1.25rem">Phòng Thi Thử Cuối Kỳ Chuẩn IUH</h2>
           <p style="margin:0; color:var(--muted); font-size:0.9rem">Mô phỏng áp lực thời gian thật, bảng điều hướng câu hỏi, chấm điểm thang 10.0 IUH và phân tích lời giải chi tiết.</p>
+        </div>
+
+        <div class="exam-shuffle-bar" id="exam-shuffle-bar">
+          <div class="exam-shuffle-controls">
+            <strong style="font-size:0.86rem; color:var(--text)">Chế độ xáo trộn đề:</strong>
+            <label class="toggle-pill" title="Xáo trộn ngẫu nhiên thứ tự câu hỏi khi bắt đầu hoặc Reset đề">
+              <input type="checkbox" id="opt-shuffle-q" ${state.examShuffleQ ? 'checked' : ''} />
+              <span>🔀 Đảo thứ tự câu hỏi</span>
+            </label>
+            <label class="toggle-pill" title="Xáo trộn ngẫu nhiên vị trí đáp án A, B, C, D (tự khóa D với câu 'Cả 3 đáp án đều đúng')">
+              <input type="checkbox" id="opt-shuffle-opts" ${state.examShuffleOpts ? 'checked' : ''} />
+              <span>🎲 Đảo đáp án A–B–C–D</span>
+            </label>
+          </div>
+          <div class="exam-shuffle-hint">Áp dụng cho mọi bộ đề (kể cả CKTH1–CKTH5) & tự đảo mới khi bấm Reset.</div>
         </div>
 
         <section class="ckth-showcase" id="ckth-showcase">
@@ -1849,6 +1911,22 @@
         ${histHtml}
       `;
 
+      const shufQEl = el.querySelector('#opt-shuffle-q');
+      if (shufQEl) {
+        shufQEl.addEventListener('change', (e) => {
+          state.examShuffleQ = e.target.checked;
+          saveState();
+          showToast(state.examShuffleQ ? 'Đã BẬT đảo thứ tự câu hỏi.' : 'Đã TẮT đảo câu hỏi (giữ đúng thứ tự đề gốc).', 'info');
+        });
+      }
+      const shufOEl = el.querySelector('#opt-shuffle-opts');
+      if (shufOEl) {
+        shufOEl.addEventListener('change', (e) => {
+          state.examShuffleOpts = e.target.checked;
+          saveState();
+          showToast(state.examShuffleOpts ? 'Đã BẬT đảo vị trí đáp án A–B–C–D.' : 'Đã TẮT đảo đáp án (giữ nguyên A–D gốc).', 'info');
+        });
+      }
       el.querySelectorAll('[data-preset]').forEach(b => b.addEventListener('click', () => startPresetExam(b.dataset.preset)));
       el.querySelectorAll('[data-ckth-study]').forEach(b => b.addEventListener('click', () => {
         ui.ckth = { active: true, exam: b.dataset.ckthStudy, ch: 'all', flt: 'all', q: '', revealAll: false };
@@ -1920,7 +1998,8 @@
           examIdx: idx,
           chosen: ex.userAns[q.id],
           flagged: Boolean(ex.flags[idx]),
-          examLocked: Boolean(ex.locked && ex.locked[q.id])
+          examLocked: Boolean(ex.locked && ex.locked[q.id]),
+          optOrder: ex.optOrders && ex.optOrders[q.id]
         })).join('')
       : `<div class="card" style="text-align:center; padding:34px"><h3>Tuyệt vời! Bạn không làm sai câu nào!</h3></div>`;
 
@@ -1963,6 +2042,11 @@
             <div style="font-weight:800; font-size:0.9rem; line-height:1.35">${ex.title}</div>
             <button type="button" class="btn btn-sm btn-ghost" id="ex-toggle-sidebar" title="Thu gọn bảng câu hỏi để đọc đề rộng hơn" style="padding:3px 7px; flex-shrink:0">Thu gọn ❯</button>
           </div>
+          ${(ex.shuffleQ || ex.shuffleOpts) ? `
+          <div class="exam-mode-pills">
+            ${ex.shuffleQ ? '<span class="badge badge-ckth">🔀 Đảo câu</span>' : ''}
+            ${ex.shuffleOpts ? '<span class="badge badge-ckth">🎲 Đảo A–D</span>' : ''}
+          </div>` : ''}
           <div id="exam-timer" class="timer-display ${timerCls}">${fmtTime(ex.remainSecs)}</div>
           <div style="font-size:0.82rem; color:var(--muted); display:flex; justify-content:space-between">
             <span>Đã trả lời: <strong id="ex-ans-count">${answeredCount}/${ex.questions.length}</strong></span>
