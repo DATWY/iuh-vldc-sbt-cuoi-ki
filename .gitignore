@@ -1,0 +1,19 @@
+# Build & QA scripts / temporary artifacts (not needed on static site)
+_build/
+__pycache__/
+*.pyc
+.env
+.env.*
+
+# Only deploy the 10 active high-res 3D CKTH PNGs (all other 58 diagrams are vector SVGs)
+assets/ckth/*.png
+!assets/ckth/img_007_a6f0315a4f.png
+!assets/ckth/img_013_b0ebf3532a.png
+!assets/ckth/img_020_2d702eff88.png
+!assets/ckth/img_038_813effca43.png
+!assets/ckth/img_039_0dd3ded50b.png
+!assets/ckth/img_048_edd985de95.png
+!assets/ckth/img_053_90d0591cce.png
+!assets/ckth/img_062_0540095f29.png
+!assets/ckth/img_075_68753534f5.png
+!assets/ckth/img_095_bc24184501.png

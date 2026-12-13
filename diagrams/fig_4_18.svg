@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 270 145" width="270" height="145" role="img" aria-label="Hình 4.18">
+<style>
+  .ink { stroke: var(--svg-ink, #111827); fill: none; stroke-linecap: round; stroke-linejoin: round; }
+  .ink-fill { fill: var(--svg-ink, #111827); stroke: none; }
+  .wire { stroke: var(--svg-ink, #111827); stroke-width: 1.8; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+  .wire-bold { stroke: var(--svg-ink, #111827); stroke-width: 2.5; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+  .wire-thin { stroke: var(--svg-ink, #111827); stroke-width: 1.2; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+  .dash { stroke: var(--svg-ink, #111827); stroke-width: 1.3; stroke-dasharray: 5,4; fill: none; stroke-linecap: round; }
+  .dot-line { stroke: var(--svg-ink, #111827); stroke-width: 1.3; stroke-dasharray: 2,3; fill: none; }
+  .surface { fill: var(--svg-paper, #ffffff); stroke: var(--svg-ink, #111827); stroke-width: 1.6; }
+  .shade-soft { fill: var(--svg-soft, #e2e8f0); stroke: var(--svg-ink, #111827); stroke-width: 1.5; }
+  .shade-med { fill: var(--svg-med, #cbd5e1); stroke: var(--svg-ink, #111827); stroke-width: 1.5; }
+  .shade-dark { fill: var(--svg-dark, #64748b); stroke: var(--svg-ink, #111827); stroke-width: 1.5; }
+  .lbl { font-family: 'Cambria Math', 'Times New Roman', Georgia, serif; font-size: 14px; fill: var(--svg-ink, #111827); paint-order: stroke; stroke: var(--svg-paper, #ffffff); stroke-width: 2.5px; stroke-linejoin: round; }
+  .lbl-it { font-family: 'Cambria Math', 'Times New Roman', Georgia, serif; font-size: 14px; font-style: italic; fill: var(--svg-ink, #111827); paint-order: stroke; stroke: var(--svg-paper, #ffffff); stroke-width: 2.5px; stroke-linejoin: round; }
+  .lbl-sm { font-family: 'Cambria Math', 'Times New Roman', Georgia, serif; font-size: 12px; fill: var(--svg-ink, #111827); paint-order: stroke; stroke: var(--svg-paper, #ffffff); stroke-width: 2px; stroke-linejoin: round; }
+  .lbl-sans { font-family: 'Segoe UI', system-ui, sans-serif; font-size: 12px; fill: var(--svg-ink, #111827); paint-order: stroke; stroke: var(--svg-paper, #ffffff); stroke-width: 2.5px; stroke-linejoin: round; }
+  .lbl-bold { font-family: 'Cambria Math', 'Times New Roman', Georgia, serif; font-size: 14px; font-weight: 700; fill: var(--svg-ink, #111827); paint-order: stroke; stroke: var(--svg-paper, #ffffff); stroke-width: 2.5px; stroke-linejoin: round; }
+</style>
+<defs>
+  <marker id="f4_18_arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+    <path d="M 1 1.5 L 9 5 L 1 8.5 L 2.8 5 Z" class="ink-fill"/>
+  </marker>
+  <marker id="f4_18_arr_sm" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+    <path d="M 1 1.8 L 9 5 L 1 8.2 L 2.6 5 Z" class="ink-fill"/>
+  </marker>
+  <marker id="f4_18_arr_open" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M 1.5 1.5 L 8.8 5 L 1.5 8.5" fill="none" stroke="var(--svg-ink, #111827)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  </marker>
+  <radialGradient id="f4_18_sphere" cx="35%" cy="30%" r="70%">
+    <stop offset="0%" stop-color="var(--svg-sph-hi, #f8fafc)"/>
+    <stop offset="55%" stop-color="var(--svg-sph-mid, #cbd5e1)"/>
+    <stop offset="100%" stop-color="var(--svg-sph-lo, #64748b)"/>
+  </radialGradient>
+  <radialGradient id="f4_18_charge" cx="35%" cy="30%" r="68%">
+    <stop offset="0%" stop-color="#94a3b8"/>
+    <stop offset="45%" stop-color="#475569"/>
+    <stop offset="100%" stop-color="#0f172a"/>
+  </radialGradient>
+  <linearGradient id="f4_18_cyl_v" x1="0%" y1="0%" x2="0%" y2="100%">
+    <stop offset="0%" stop-color="var(--svg-sph-mid, #cbd5e1)"/>
+    <stop offset="32%" stop-color="var(--svg-sph-hi, #f1f5f9)"/>
+    <stop offset="75%" stop-color="var(--svg-sph-mid, #cbd5e1)"/>
+    <stop offset="100%" stop-color="var(--svg-sph-lo, #94a3b8)"/>
+  </linearGradient>
+  <linearGradient id="f4_18_cyl_h" x1="0%" y1="0%" x2="100%" y2="0%">
+    <stop offset="0%" stop-color="var(--svg-sph-lo, #94a3b8)"/>
+    <stop offset="35%" stop-color="var(--svg-sph-hi, #f1f5f9)"/>
+    <stop offset="100%" stop-color="var(--svg-sph-mid, #cbd5e1)"/>
+  </linearGradient>
+  <pattern id="f4_18_hatch" width="6" height="6" patternTransform="rotate(45 0 0)" patternUnits="userSpaceOnUse">
+    <line x1="0" y1="0" x2="0" y2="6" stroke="var(--svg-ink, #475569)" stroke-width="0.9" opacity="0.45"/>
+  </pattern>
+</defs>
+  <g transform="translate(54.0,66.0) rotate(90.0)"><line x1="-36.0" y1="0" x2="-3.5" y2="0" class="wire"/><line x1="3.5" y1="0" x2="36.0" y2="0" class="wire"/><line x1="-3.5" y1="-12.0" x2="-3.5" y2="12.0" class="wire"/><line x1="3.5" y1="-6.0" x2="3.5" y2="6.0" stroke="var(--svg-ink,#111827)" stroke-width="3.2" stroke-linecap="butt"/><text x="-11.5" y="13.9" transform="rotate(-90.0 -11.5 13.9)" class="lbl-bold" text-anchor="middle" dominant-baseline="middle">+</text><text x="11.5" y="13.9" transform="rotate(-90.0 11.5 13.9)" class="lbl-bold" text-anchor="middle" dominant-baseline="middle">−</text></g>
+  <g transform="translate(222.0,66.0) rotate(90.0)"><line x1="-36.0" y1="0" x2="-3.5" y2="0" class="wire"/><line x1="3.5" y1="0" x2="36.0" y2="0" class="wire"/><line x1="-3.5" y1="-12.0" x2="-3.5" y2="12.0" class="wire"/><line x1="3.5" y1="-6.0" x2="3.5" y2="6.0" stroke="var(--svg-ink,#111827)" stroke-width="3.2" stroke-linecap="butt"/><text x="-11.5" y="-13.9" transform="rotate(-90.0 -11.5 -13.9)" class="lbl-bold" text-anchor="middle" dominant-baseline="middle">+</text><text x="11.5" y="-13.9" transform="rotate(-90.0 11.5 -13.9)" class="lbl-bold" text-anchor="middle" dominant-baseline="middle">−</text></g>
+  <path d="M -42.0 0 L -16.0 0 L -14.0 -5.5 L -10.0 5.5 L -6.0 -5.5 L -2.0 5.5 L 2.0 -5.5 L 6.0 5.5 L 10.0 -5.5 L 14.0 5.5 L 16.0 0 L 42.0 0" transform="translate(96.0,30.0) rotate(0.0)" class="wire"/>
+  <path d="M -42.0 0 L -16.0 0 L -14.0 -5.5 L -10.0 5.5 L -6.0 -5.5 L -2.0 5.5 L 2.0 -5.5 L 6.0 5.5 L 10.0 -5.5 L 14.0 5.5 L 16.0 0 L 42.0 0" transform="translate(180.0,30.0) rotate(0.0)" class="wire"/>
+  <path d="M -36.0 0 L -16.0 0 L -14.0 -5.5 L -10.0 5.5 L -6.0 -5.5 L -2.0 5.5 L 2.0 -5.5 L 6.0 5.5 L 10.0 -5.5 L 14.0 5.5 L 16.0 0 L 36.0 0" transform="translate(138.0,66.0) rotate(90.0)" class="wire"/>
+  <line x1="54.0" y1="102.0" x2="222.0" y2="102.0" class="wire"/>
+  <line x1="54.0" y1="102.0" x2="54.0" y2="114.0" class="wire"/>
+  <line x1="43.0" y1="114.0" x2="65.0" y2="114.0" class="wire" stroke-width="2.0"/>
+  <line x1="47.0" y1="118.5" x2="61.0" y2="118.5" class="wire" stroke-width="1.8"/>
+  <line x1="50.5" y1="123.0" x2="57.5" y2="123.0" class="wire" stroke-width="1.6"/>
+  <text x="24.0" y="70.0" class="lbl" text-anchor="middle" style="font-size:13px">12 V</text>
+  <text x="250.0" y="70.0" class="lbl" text-anchor="middle" style="font-size:13px">9 V</text>
+  <circle cx="54.0" cy="42.0" r="2.8" class="ink-fill"/>
+  <text x="42.0" y="46.0" class="lbl-it" text-anchor="middle" style="font-size:13px">a</text>
+  <circle cx="124.0" cy="30.0" r="2.8" class="ink-fill"/>
+  <text x="124.0" y="20.0" class="lbl-it" text-anchor="middle" style="font-size:13px">b</text>
+  <circle cx="152.0" cy="30.0" r="2.8" class="ink-fill"/>
+  <text x="152.0" y="20.0" class="lbl-it" text-anchor="middle" style="font-size:13px">c</text>
+  <circle cx="222.0" cy="42.0" r="2.8" class="ink-fill"/>
+  <text x="234.0" y="46.0" class="lbl-it" text-anchor="middle" style="font-size:13px">d</text>
+  <circle cx="138.0" cy="90.0" r="2.8" class="ink-fill"/>
+  <text x="149.0" y="94.0" class="lbl-it" text-anchor="middle" style="font-size:13px">e</text>
+</svg>

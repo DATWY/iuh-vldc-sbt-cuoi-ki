@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 130" width="440" height="130" role="img" aria-label="Hình 5.36">
+<style>
+  .ink { stroke: var(--svg-ink, #111827); fill: none; stroke-linecap: round; stroke-linejoin: round; }
+  .ink-fill { fill: var(--svg-ink, #111827); stroke: none; }
+  .wire { stroke: var(--svg-ink, #111827); stroke-width: 1.8; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+  .wire-bold { stroke: var(--svg-ink, #111827); stroke-width: 2.5; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+  .wire-thin { stroke: var(--svg-ink, #111827); stroke-width: 1.2; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+  .dash { stroke: var(--svg-ink, #111827); stroke-width: 1.3; stroke-dasharray: 5,4; fill: none; stroke-linecap: round; }
+  .dot-line { stroke: var(--svg-ink, #111827); stroke-width: 1.3; stroke-dasharray: 2,3; fill: none; }
+  .surface { fill: var(--svg-paper, #ffffff); stroke: var(--svg-ink, #111827); stroke-width: 1.6; }
+  .shade-soft { fill: var(--svg-soft, #e2e8f0); stroke: var(--svg-ink, #111827); stroke-width: 1.5; }
+  .shade-med { fill: var(--svg-med, #cbd5e1); stroke: var(--svg-ink, #111827); stroke-width: 1.5; }
+  .shade-dark { fill: var(--svg-dark, #64748b); stroke: var(--svg-ink, #111827); stroke-width: 1.5; }
+  .lbl { font-family: 'Cambria Math', 'Times New Roman', Georgia, serif; font-size: 14px; fill: var(--svg-ink, #111827); paint-order: stroke; stroke: var(--svg-paper, #ffffff); stroke-width: 2.5px; stroke-linejoin: round; }
+  .lbl-it { font-family: 'Cambria Math', 'Times New Roman', Georgia, serif; font-size: 14px; font-style: italic; fill: var(--svg-ink, #111827); paint-order: stroke; stroke: var(--svg-paper, #ffffff); stroke-width: 2.5px; stroke-linejoin: round; }
+  .lbl-sm { font-family: 'Cambria Math', 'Times New Roman', Georgia, serif; font-size: 12px; fill: var(--svg-ink, #111827); paint-order: stroke; stroke: var(--svg-paper, #ffffff); stroke-width: 2px; stroke-linejoin: round; }
+  .lbl-sans { font-family: 'Segoe UI', system-ui, sans-serif; font-size: 12px; fill: var(--svg-ink, #111827); paint-order: stroke; stroke: var(--svg-paper, #ffffff); stroke-width: 2.5px; stroke-linejoin: round; }
+  .lbl-bold { font-family: 'Cambria Math', 'Times New Roman', Georgia, serif; font-size: 14px; font-weight: 700; fill: var(--svg-ink, #111827); paint-order: stroke; stroke: var(--svg-paper, #ffffff); stroke-width: 2.5px; stroke-linejoin: round; }
+</style>
+<defs>
+  <marker id="f5_36_arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+    <path d="M 1 1.5 L 9 5 L 1 8.5 L 2.8 5 Z" class="ink-fill"/>
+  </marker>
+  <marker id="f5_36_arr_sm" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+    <path d="M 1 1.8 L 9 5 L 1 8.2 L 2.6 5 Z" class="ink-fill"/>
+  </marker>
+  <marker id="f5_36_arr_open" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M 1.5 1.5 L 8.8 5 L 1.5 8.5" fill="none" stroke="var(--svg-ink, #111827)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  </marker>
+  <radialGradient id="f5_36_sphere" cx="35%" cy="30%" r="70%">
+    <stop offset="0%" stop-color="var(--svg-sph-hi, #f8fafc)"/>
+    <stop offset="55%" stop-color="var(--svg-sph-mid, #cbd5e1)"/>
+    <stop offset="100%" stop-color="var(--svg-sph-lo, #64748b)"/>
+  </radialGradient>
+  <radialGradient id="f5_36_charge" cx="35%" cy="30%" r="68%">
+    <stop offset="0%" stop-color="#94a3b8"/>
+    <stop offset="45%" stop-color="#475569"/>
+    <stop offset="100%" stop-color="#0f172a"/>
+  </radialGradient>
+  <linearGradient id="f5_36_cyl_v" x1="0%" y1="0%" x2="0%" y2="100%">
+    <stop offset="0%" stop-color="var(--svg-sph-mid, #cbd5e1)"/>
+    <stop offset="32%" stop-color="var(--svg-sph-hi, #f1f5f9)"/>
+    <stop offset="75%" stop-color="var(--svg-sph-mid, #cbd5e1)"/>
+    <stop offset="100%" stop-color="var(--svg-sph-lo, #94a3b8)"/>
+  </linearGradient>
+  <linearGradient id="f5_36_cyl_h" x1="0%" y1="0%" x2="100%" y2="0%">
+    <stop offset="0%" stop-color="var(--svg-sph-lo, #94a3b8)"/>
+    <stop offset="35%" stop-color="var(--svg-sph-hi, #f1f5f9)"/>
+    <stop offset="100%" stop-color="var(--svg-sph-mid, #cbd5e1)"/>
+  </linearGradient>
+  <pattern id="f5_36_hatch" width="6" height="6" patternTransform="rotate(45 0 0)" patternUnits="userSpaceOnUse">
+    <line x1="0" y1="0" x2="0" y2="6" stroke="var(--svg-ink, #475569)" stroke-width="0.9" opacity="0.45"/>
+  </pattern>
+</defs>
+  <line x1="34.0" y1="24.0" x2="34.0" y2="86.0" class="wire" stroke-width="2.2"/>
+  <text x="44.0" y="26.0" class="lbl" text-anchor="middle" style="font-size:15px;font-weight:700">+</text>
+  <text x="44.0" y="88.0" class="lbl" text-anchor="middle" style="font-size:15px;font-weight:700">−</text>
+  <line x1="34.0" y1="55.0" x2="76.0" y2="55.0" class="wire" marker-end="url(#f5_36_arr_open)" stroke-width="1.5"/>
+  <text x="86.0" y="62.0" class="lbl" text-anchor="middle" style="font-size:14px">v</text>
+  <path d="M 81.0 49.1 L 91.0 49.1 M 88.2 46.9 L 91.0 49.1 L 88.2 51.3" class="wire-thin"/>
+  <text x="24.0" y="118.0" class="lbl" text-anchor="middle" style="font-size:13px">a)</text>
+  <text x="40.0" y="118.0" class="lbl" text-anchor="middle" style="font-size:13px">B</text>
+  <path d="M 35.0 106.0 L 45.0 106.0 M 42.2 103.8 L 45.0 106.0 L 42.2 108.2" class="wire-thin"/>
+  <text x="65.0" y="118.0" class="lbl" text-anchor="middle" style="font-size:13px">đi ra</text>
+  <line x1="134.0" y1="24.0" x2="134.0" y2="86.0" class="wire" stroke-width="2.2"/>
+  <text x="144.0" y="26.0" class="lbl" text-anchor="middle" style="font-size:15px;font-weight:700">−</text>
+  <text x="144.0" y="88.0" class="lbl" text-anchor="middle" style="font-size:15px;font-weight:700">+</text>
+  <line x1="134.0" y1="55.0" x2="176.0" y2="55.0" class="wire" marker-end="url(#f5_36_arr_open)" stroke-width="1.5"/>
+  <text x="186.0" y="62.0" class="lbl" text-anchor="middle" style="font-size:14px">v</text>
+  <path d="M 181.0 49.1 L 191.0 49.1 M 188.2 46.9 L 191.0 49.1 L 188.2 51.3" class="wire-thin"/>
+  <text x="124.0" y="118.0" class="lbl" text-anchor="middle" style="font-size:13px">b)</text>
+  <text x="140.0" y="118.0" class="lbl" text-anchor="middle" style="font-size:13px">B</text>
+  <path d="M 135.0 106.0 L 145.0 106.0 M 142.2 103.8 L 145.0 106.0 L 142.2 108.2" class="wire-thin"/>
+  <text x="165.0" y="118.0" class="lbl" text-anchor="middle" style="font-size:13px">đi ra</text>
+  <line x1="222.0" y1="28.0" x2="304.0" y2="28.0" class="wire" stroke-width="2.2"/>
+  <text x="224.0" y="44.0" class="lbl" text-anchor="middle" style="font-size:15px;font-weight:700">+</text>
+  <text x="302.0" y="44.0" class="lbl" text-anchor="middle" style="font-size:15px;font-weight:700">−</text>
+  <line x1="263.0" y1="28.0" x2="263.0" y2="68.0" class="wire" marker-end="url(#f5_36_arr_open)" stroke-width="1.5"/>
+  <text x="263.0" y="88.0" class="lbl" text-anchor="middle" style="font-size:14px">v</text>
+  <path d="M 258.0 75.1 L 268.0 75.1 M 265.2 72.9 L 268.0 75.1 L 265.2 77.3" class="wire-thin"/>
+  <text x="230.0" y="118.0" class="lbl" text-anchor="middle" style="font-size:13px">c)</text>
+  <text x="246.0" y="118.0" class="lbl" text-anchor="middle" style="font-size:13px">B</text>
+  <path d="M 241.0 106.0 L 251.0 106.0 M 248.2 103.8 L 251.0 106.0 L 248.2 108.2" class="wire-thin"/>
+  <text x="274.0" y="118.0" class="lbl" text-anchor="middle" style="font-size:13px">đi vào</text>
+  <line x1="402.0" y1="24.0" x2="402.0" y2="86.0" class="wire" stroke-width="2.2"/>
+  <text x="392.0" y="28.0" class="lbl" text-anchor="middle" style="font-size:15px;font-weight:700">+</text>
+  <text x="392.0" y="88.0" class="lbl" text-anchor="middle" style="font-size:15px;font-weight:700">−</text>
+  <line x1="402.0" y1="55.0" x2="360.0" y2="55.0" class="wire" marker-end="url(#f5_36_arr_open)" stroke-width="1.5"/>
+  <text x="348.0" y="62.0" class="lbl" text-anchor="middle" style="font-size:14px">v</text>
+  <path d="M 343.0 49.1 L 353.0 49.1 M 350.2 46.9 L 353.0 49.1 L 350.2 51.3" class="wire-thin"/>
+  <text x="348.0" y="118.0" class="lbl" text-anchor="middle" style="font-size:13px">d)</text>
+  <text x="364.0" y="118.0" class="lbl" text-anchor="middle" style="font-size:13px">B</text>
+  <path d="M 359.0 106.0 L 369.0 106.0 M 366.2 103.8 L 369.0 106.0 L 366.2 108.2" class="wire-thin"/>
+  <text x="392.0" y="118.0" class="lbl" text-anchor="middle" style="font-size:13px">đi vào</text>
+</svg>

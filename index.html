@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IUH Vật Lý Đại Cương — Cổng Ôn Thi Cuối Kỳ Chuẩn Hóa 100% (SBT Chương III–V)</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- ===== Sticky Top Bar ===== -->
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">IUH</div>
+        <div class="brand-text">
+          <h1>Vật Lý Đại Cương — Sách Bài Tập Cuối Kỳ</h1>
+          <p>259 câu SBT · 40 câu video · 5 đề CKTH1–CKTH5 (125 câu) · Kiểm chứng Python</p>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <div class="font-zoom-group" role="group" aria-label="Điều chỉnh cỡ chữ">
+          <button class="btn btn-sm btn-zoom" id="btn-font-dec" type="button" title="Thu nhỏ chữ">A−</button>
+          <button class="btn btn-sm btn-zoom-val" id="btn-font-reset" type="button" title="Đặt lại cỡ chữ mặc định (115%)">115%</button>
+          <button class="btn btn-sm btn-zoom" id="btn-font-inc" type="button" title="Phóng to chữ">A+</button>
+        </div>
+        <button class="btn btn-sm" id="btn-key-mode" title="Chuyển đổi giữa đáp án chuẩn Vật lý và đáp án in cuối sách">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          <span id="key-mode-label">Đáp án: Chuẩn Vật lý</span>
+        </button>
+        <button class="btn btn-sm" id="btn-print" title="In trang hiện tại (khổ A4)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+          <span>In A4</span>
+        </button>
+        <button class="btn btn-sm btn-icon" id="btn-theme" aria-label="Chuyển giao diện Sáng / Tối" title="Chuyển chế độ Sáng (Giấy) / Tối (Slate)">
+          <svg id="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          <svg id="icon-sun" style="display:none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Navigation Tabs -->
+    <nav class="nav-strip" aria-label="Chế độ ôn tập">
+      <div class="container">
+        <div class="nav-tabs" role="tablist">
+          <button class="nav-tab active" data-tab="dashboard" role="tab" aria-selected="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="9"/><rect x="14" y="3" width="7" height="5"/><rect x="14" y="12" width="7" height="9"/><rect x="3" y="16" width="7" height="5"/></svg>
+            <span>Tổng quan</span>
+          </button>
+          <button class="nav-tab nav-tab-core" data-tab="core" role="tab" aria-selected="false">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            <span>Ôn Thi Trọng Tâm</span>
+            <span class="tab-badge tab-badge-core">40</span>
+          </button>
+          <button class="nav-tab" data-tab="workbook" role="tab" aria-selected="false">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+            <span>Sách Bài Tập</span>
+            <span class="tab-badge">259</span>
+          </button>
+          <button class="nav-tab" data-tab="exam" role="tab" aria-selected="false">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            <span>Phòng Thi Thử</span>
+          </button>
+          <button class="nav-tab" data-tab="theory" role="tab" aria-selected="false">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="16" y2="17"/></svg>
+            <span>Lý Thuyết & Máy Tính</span>
+          </button>
+          <button class="nav-tab" data-tab="labs" role="tab" aria-selected="false">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 0 1 0 4h-.09c-.66 0-1.25.4-1.51 1z"/></svg>
+            <span>Mô Phỏng Ảo</span>
+            <span class="tab-badge">4</span>
+          </button>
+          <button class="nav-tab" data-tab="atlas" role="tab" aria-selected="false">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+            <span>Thư Viện Hình Vẽ</span>
+            <span class="tab-badge">92</span>
+          </button>
+          <button class="nav-tab" data-tab="flashcards" role="tab" aria-selected="false">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+            <span>Flashcards</span>
+          </button>
+          <button class="nav-tab" data-tab="keys" role="tab" aria-selected="false">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+            <span>Đáp Án & Đính Chính</span>
+          </button>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <!-- ===== Main Workspace ===== -->
+  <main class="main">
+    <div class="container">
+
+      <!-- TAB 1: DASHBOARD -->
+      <section class="panel active" id="panel-dashboard"></section>
+
+      <!-- TAB 1B: CORE VIDEO FOCUS (40 KEY QUESTIONS FROM 3 CHAPTER VIDEOS) -->
+      <section class="panel" id="panel-core"></section>
+
+      <!-- TAB 2: WORKBOOK (259 QUESTIONS) -->
+      <section class="panel" id="panel-workbook">
+        <div class="toolbar">
+          <div class="toolbar-row">
+            <div class="search-box">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+              <input type="search" id="wb-search" class="search-input" placeholder="Tìm câu hỏi, công thức, từ khóa (vd: 4.28, định lý Gauss, tụ điện, Lorentz) — nhấn / để tìm nhanh..." />
+            </div>
+            <select id="wb-section" class="select-input" aria-label="Lọc theo chuyên đề">
+              <option value="all">Tất cả 12 chuyên đề</option>
+            </select>
+            <select id="wb-perpage" class="select-input" style="min-width:130px" aria-label="Số câu mỗi trang">
+              <option value="20">20 câu / trang</option>
+              <option value="50">50 câu / trang</option>
+              <option value="999">Hiện tất cả</option>
+            </select>
+          </div>
+          <div class="toolbar-row" style="justify-content:space-between">
+            <div class="chip-group" id="wb-chapter-chips">
+              <button class="chip active" data-ch="all">Tất cả (259)</button>
+              <button class="chip" data-ch="3">Chương III (100)</button>
+              <button class="chip" data-ch="4">Chương IV (77)</button>
+              <button class="chip" data-ch="5">Chương V (82)</button>
+            </div>
+            <div class="chip-group" id="wb-filter-chips">
+              <button class="chip active" data-flt="all">Mọi trạng thái</button>
+              <button class="chip" data-flt="core">Trọng tâm Video (40)</button>
+              <button class="chip" data-flt="fig">Có hình vẽ</button>
+              <button class="chip" data-flt="star">Câu sao (*)</button>
+              <button class="chip" data-flt="unanswered">Chưa làm</button>
+              <button class="chip" data-flt="wrong">Làm sai</button>
+              <button class="chip" data-flt="bookmark">Đánh dấu</button>
+              <button class="chip" data-flt="errata">Đính chính SBT</button>
+            </div>
+          </div>
+          <div class="toolbar-row" style="justify-content:space-between">
+            <div id="wb-count" style="font-size:0.84rem; color:var(--muted); font-weight:600">Đang hiển thị 259 câu hỏi</div>
+            <div style="display:flex; gap:8px; flex-wrap:wrap">
+              <label class="toggle-pill"><input type="checkbox" id="wb-reveal-all" /> Hiện sẵn đáp án & lời giải (Chế độ đọc sách)</label>
+              <button class="btn btn-sm" id="wb-reset-answers" style="color:var(--err)" title="Làm lại toàn bộ câu hỏi đã chọn/khóa trong Sách Bài Tập">Reset bài làm SBT</button>
+              <button class="btn btn-sm" id="wb-reset-filters">Xóa bộ lọc</button>
+            </div>
+          </div>
+        </div>
+        <div id="wb-list" class="q-list"></div>
+        <div id="wb-pager" class="pager"></div>
+      </section>
+
+      <!-- TAB 3: MOCK EXAM SIMULATOR -->
+      <section class="panel" id="panel-exam"></section>
+
+      <!-- TAB 4: THEORY & PHYSICS CALCULATOR -->
+      <section class="panel" id="panel-theory"></section>
+
+      <!-- TAB 5: INTERACTIVE PHYSICS LABS -->
+      <section class="panel" id="panel-labs">
+        <div class="toolbar" style="margin-bottom:18px">
+          <div class="toolbar-row" style="justify-content:space-between">
+            <div>
+              <h2 style="margin:0; font-size:1.15rem">Phòng Thí Nghiệm Mô Phỏng Vật Lý Tương Tác</h2>
+              <p style="margin:3px 0 0; font-size:0.85rem; color:var(--muted)">Trực quan hóa 4 phần dễ sai nhất trong Sách Bài Tập: Lực Lorentz, Đường sức điện trường, Cầu Wheatstone & Lực từ giữa 3 dây dẫn.</p>
+            </div>
+            <div class="chip-group" id="lab-switcher">
+              <button class="chip active" data-lab="lorentz">1. Lực Lorentz & Quỹ đạo</button>
+              <button class="chip" data-lab="efield">2. Điện trường 2 điện tích</button>
+              <button class="chip" data-lab="wheatstone">3. Cầu Wheatstone (H.4.8)</button>
+              <button class="chip" data-lab="wires">4. Lực từ 3 dây (H.5.25–26)</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Lab 1: Lorentz -->
+        <div class="card lab-pane" id="lab-pane-lorentz">
+          <div class="lab-card">
+            <div class="lab-canvas-wrap"><canvas id="lab-lorentz-canvas" width="540" height="340"></canvas></div>
+            <div class="lab-controls">
+              <h3 style="margin:0">Lực Lorentz & Quỹ đạo hạt mang điện trong từ trường đều</h3>
+              <p style="margin:0; font-size:0.84rem; color:var(--muted)">Kiểm chứng trực tiếp quy tắc bàn tay trái &amp; câu 5.63 – 5.82 (chiều quay, bán kính <em>R</em>, chu kỳ <em>T</em> không phụ thuộc <em>v</em>).</p>
+              <div class="grid-2">
+                <div>
+                  <label style="font-size:0.8rem;font-weight:700;display:block;margin-bottom:4px">Loại hạt mang điện</label>
+                  <select id="lab1-q" class="select-input" style="width:100%">
+                    <option value="e">Electron (−e, mₑ = 9,1·10⁻³¹ kg)</option>
+                    <option value="p">Proton (+e, mₚ = 1,67·10⁻²⁷ kg)</option>
+                    <option value="pos">Hạt dương (+e, m = mₑ)</option>
+                  </select>
+                </div>
+                <div>
+                  <label style="font-size:0.8rem;font-weight:700;display:block;margin-bottom:4px">Chiều từ trường B</label>
+                  <select id="lab1-bdir" class="select-input" style="width:100%">
+                    <option value="-1">⊗ Đi vào mặt phẳng</option>
+                    <option value="1">⊙ Đi ra mặt phẳng</option>
+                  </select>
+                </div>
+              </div>
+              <div class="slider-row">
+                <label><span>Vận tốc v</span><span id="lab1-v-val">5.0 × 10⁶ m/s</span></label>
+                <input type="range" id="lab1-v" min="1" max="10" step="0.5" value="5" />
+              </div>
+              <div class="slider-row">
+                <label><span>Cảm ứng từ B</span><span id="lab1-b-val">5.0 × 10⁻⁴ T</span></label>
+                <input type="range" id="lab1-b" min="1" max="10" step="0.5" value="5" />
+              </div>
+              <div class="slider-row">
+                <label><span>Khối lượng tương đối m</span><span id="lab1-m-val">1.0 m₀</span></label>
+                <input type="range" id="lab1-m" min="1" max="4" step="0.5" value="1" />
+              </div>
+              <div class="lab-readout" id="lab1-readout"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Lab 2: E-field -->
+        <div class="card lab-pane" id="lab-pane-efield" style="display:none">
+          <div class="lab-card">
+            <div class="lab-canvas-wrap"><canvas id="lab-efield-canvas" width="540" height="340" style="cursor:crosshair"></canvas></div>
+            <div class="lab-controls">
+              <h3 style="margin:0">Đường sức điện trường & Thăm dò điểm M</h3>
+              <p style="margin:0; font-size:0.84rem; color:var(--muted)">Kéo hoặc nhấn bất kỳ điểm nào trên khung vẽ để đặt điểm thử M — quan sát vectơ thành phần E₁ (đỏ), E₂ (xanh dương) và tổng hợp E_M (xanh lá). Minh họa câu 3.1 – 3.14.</p>
+              <div class="slider-row">
+                <label><span>Điện tích q₁ (trái)</span><span id="lab2-q1-val">+4 μC</span></label>
+                <input type="range" id="lab2-q1" min="-4" max="4" step="1" value="4" />
+              </div>
+              <div class="slider-row">
+                <label><span>Điện tích q₂ (phải)</span><span id="lab2-q2-val">−1 μC</span></label>
+                <input type="range" id="lab2-q2" min="-4" max="4" step="1" value="-1" />
+              </div>
+              <div style="display:flex; gap:8px; flex-wrap:wrap">
+                <button class="btn btn-sm" id="lab2-preset-32">Hình 3.2 (+2, −2)</button>
+                <button class="btn btn-sm" id="lab2-preset-33">Hình 3.3 (+3, −1)</button>
+                <button class="btn btn-sm" id="lab2-preset-34">Hình 3.4 (−4, +1)</button>
+              </div>
+              <div class="lab-readout" id="lab2-readout"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Lab 3: Wheatstone -->
+        <div class="card lab-pane" id="lab-pane-wheatstone" style="display:none">
+          <div class="lab-card">
+            <div class="lab-canvas-wrap"><canvas id="lab-wheatstone-canvas" width="540" height="300"></canvas></div>
+            <div class="lab-controls">
+              <h3 style="margin:0">Cầu Wheatstone Dây Trượt AB = 100 cm (Hình 4.8)</h3>
+              <p style="margin:0; font-size:0.84rem; color:var(--muted)">Kiểm chứng trực tiếp câu 4.28 (AC = 60 cm, R₀ = 12 Ω ⇒ Rₓ = 8 Ω thì kim G chỉ 0!) và câu 4.29 (AC = 80 cm, Rₓ = 3 Ω ⇒ cân bằng!).</p>
+              <div class="slider-row">
+                <label><span>Điện trở mẫu R₀</span><span id="lab3-r0-val">12 Ω</span></label>
+                <input type="range" id="lab3-r0" min="2" max="24" step="1" value="12" />
+              </div>
+              <div class="slider-row">
+                <label><span>Điện trở cần đo Rₓ</span><span id="lab3-rx-val">8 Ω</span></label>
+                <input type="range" id="lab3-rx" min="1" max="24" step="1" value="8" />
+              </div>
+              <div class="slider-row">
+                <label><span>Vị trí con chạy C (đoạn AC)</span><span id="lab3-ac-val">60 cm</span></label>
+                <input type="range" id="lab3-ac" min="10" max="90" step="2" value="60" />
+              </div>
+              <div style="display:flex; gap:8px; flex-wrap:wrap">
+                <button class="btn btn-sm btn-primary" id="lab3-preset-428">Nạp Câu 4.28 (AC=60, Rₓ=8 Ω)</button>
+                <button class="btn btn-sm btn-primary" id="lab3-preset-429">Nạp Câu 4.29 (AC=80, Rₓ=3 Ω)</button>
+              </div>
+              <div class="lab-readout" id="lab3-readout"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Lab 4: 3 Parallel Wires -->
+        <div class="card lab-pane" id="lab-pane-wires" style="display:none">
+          <div class="lab-card">
+            <div class="lab-canvas-wrap"><canvas id="lab-wires-canvas" width="520" height="330"></canvas></div>
+            <div class="lab-controls">
+              <h3 style="margin:0">Lực từ tương tác giữa 3 dây dẫn song song</h3>
+              <p style="margin:0; font-size:0.84rem; color:var(--muted)">Nhấn đổi chiều từng dòng điện I₁, I₂, I₃ để xem trực tiếp hai lực thành phần (xanh dương, tím) và hợp lực (đỏ) tác dụng lên I₃.</p>
+              <div style="display:flex; gap:8px; flex-wrap:wrap">
+                <button class="btn btn-sm" id="lab4-toggle-i1">I₁: ⊙ (Đi ra)</button>
+                <button class="btn btn-sm" id="lab4-toggle-i2">I₂: ⊗ (Đi vào)</button>
+                <button class="btn btn-sm" id="lab4-toggle-i3">I₃: ⊙ (Đi ra)</button>
+              </div>
+              <div style="display:flex; gap:8px; flex-wrap:wrap">
+                <button class="btn btn-sm btn-primary" id="lab4-preset-525">Nạp cấu hình Hình 5.25 (Câu 5.54)</button>
+                <button class="btn btn-sm btn-primary" id="lab4-preset-526">Nạp cấu hình Hình 5.26 (Câu 5.55)</button>
+              </div>
+              <div class="lab-readout" id="lab4-readout"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 6: DIAGRAM ATLAS (92 SVGs) -->
+      <section class="panel" id="panel-atlas"></section>
+
+      <!-- TAB 7: FLASHCARDS -->
+      <section class="panel" id="panel-flashcards"></section>
+
+      <!-- TAB 8: OFFICIAL KEYS & ERRATA AUDIT -->
+      <section class="panel" id="panel-keys"></section>
+
+    </div>
+  </main>
+
+  <!-- ===== Zoom Lightbox Modal ===== -->
+  <div class="modal-backdrop" id="modal-lightbox" role="dialog" aria-modal="true" aria-labelledby="lb-title">
+    <div class="modal-box">
+      <div class="modal-head">
+        <div>
+          <h3 id="lb-title" style="margin:0; font-size:1.05rem">Hình vẽ</h3>
+          <div id="lb-sub" style="font-size:0.8rem; color:var(--muted)"></div>
+        </div>
+        <div style="display:flex; gap:8px">
+          <button class="btn btn-sm" id="lb-download">Tải SVG</button>
+          <button class="btn btn-sm btn-primary" id="lb-jump" style="display:none">Mở câu hỏi</button>
+          <button class="btn btn-sm" id="lb-close">Đóng (Esc)</button>
+        </div>
+      </div>
+      <div class="lightbox-svg" id="lb-svg-wrap"></div>
+    </div>
+  </div>
+
+  <div id="app-toast" class="toast-banner" role="status" aria-live="polite"></div>
+
+  <!-- ===== Offline Data & Application Scripts (Zero CORS / Zero CDN) ===== -->
+  <script src="math_renderer.js"></script>
+  <script src="data_theory.js"></script>
+  <script src="data_ch3.js"></script>
+  <script src="data_ch4.js"></script>
+  <script src="data_ch5.js"></script>
+  <script src="data_core.js"></script>
+  <script src="data_core_hard.js"></script>
+  <script src="data_ckth.js"></script>
+  <script src="diagrams_data.js"></script>
+  <script src="diagrams_hard_data.js"></script>
+  <script src="diagrams_ckth_data.js"></script>
+  <script src="labs.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

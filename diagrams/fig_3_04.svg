@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 260" width="240" height="260" role="img" aria-label="Hình 3.4">
+<style>
+  .ink { stroke: var(--svg-ink, #111827); fill: none; stroke-linecap: round; stroke-linejoin: round; }
+  .ink-fill { fill: var(--svg-ink, #111827); stroke: none; }
+  .wire { stroke: var(--svg-ink, #111827); stroke-width: 1.8; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+  .wire-bold { stroke: var(--svg-ink, #111827); stroke-width: 2.5; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+  .wire-thin { stroke: var(--svg-ink, #111827); stroke-width: 1.2; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+  .dash { stroke: var(--svg-ink, #111827); stroke-width: 1.3; stroke-dasharray: 5,4; fill: none; stroke-linecap: round; }
+  .dot-line { stroke: var(--svg-ink, #111827); stroke-width: 1.3; stroke-dasharray: 2,3; fill: none; }
+  .surface { fill: var(--svg-paper, #ffffff); stroke: var(--svg-ink, #111827); stroke-width: 1.6; }
+  .shade-soft { fill: var(--svg-soft, #e2e8f0); stroke: var(--svg-ink, #111827); stroke-width: 1.5; }
+  .shade-med { fill: var(--svg-med, #cbd5e1); stroke: var(--svg-ink, #111827); stroke-width: 1.5; }
+  .shade-dark { fill: var(--svg-dark, #64748b); stroke: var(--svg-ink, #111827); stroke-width: 1.5; }
+  .lbl { font-family: 'Cambria Math', 'Times New Roman', Georgia, serif; font-size: 14px; fill: var(--svg-ink, #111827); paint-order: stroke; stroke: var(--svg-paper, #ffffff); stroke-width: 2.5px; stroke-linejoin: round; }
+  .lbl-it { font-family: 'Cambria Math', 'Times New Roman', Georgia, serif; font-size: 14px; font-style: italic; fill: var(--svg-ink, #111827); paint-order: stroke; stroke: var(--svg-paper, #ffffff); stroke-width: 2.5px; stroke-linejoin: round; }
+  .lbl-sm { font-family: 'Cambria Math', 'Times New Roman', Georgia, serif; font-size: 12px; fill: var(--svg-ink, #111827); paint-order: stroke; stroke: var(--svg-paper, #ffffff); stroke-width: 2px; stroke-linejoin: round; }
+  .lbl-sans { font-family: 'Segoe UI', system-ui, sans-serif; font-size: 12px; fill: var(--svg-ink, #111827); paint-order: stroke; stroke: var(--svg-paper, #ffffff); stroke-width: 2.5px; stroke-linejoin: round; }
+  .lbl-bold { font-family: 'Cambria Math', 'Times New Roman', Georgia, serif; font-size: 14px; font-weight: 700; fill: var(--svg-ink, #111827); paint-order: stroke; stroke: var(--svg-paper, #ffffff); stroke-width: 2.5px; stroke-linejoin: round; }
+</style>
+<defs>
+  <marker id="f3_4_arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+    <path d="M 1 1.5 L 9 5 L 1 8.5 L 2.8 5 Z" class="ink-fill"/>
+  </marker>
+  <marker id="f3_4_arr_sm" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+    <path d="M 1 1.8 L 9 5 L 1 8.2 L 2.6 5 Z" class="ink-fill"/>
+  </marker>
+  <marker id="f3_4_arr_open" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M 1.5 1.5 L 8.8 5 L 1.5 8.5" fill="none" stroke="var(--svg-ink, #111827)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  </marker>
+  <radialGradient id="f3_4_sphere" cx="35%" cy="30%" r="70%">
+    <stop offset="0%" stop-color="var(--svg-sph-hi, #f8fafc)"/>
+    <stop offset="55%" stop-color="var(--svg-sph-mid, #cbd5e1)"/>
+    <stop offset="100%" stop-color="var(--svg-sph-lo, #64748b)"/>
+  </radialGradient>
+  <radialGradient id="f3_4_charge" cx="35%" cy="30%" r="68%">
+    <stop offset="0%" stop-color="#94a3b8"/>
+    <stop offset="45%" stop-color="#475569"/>
+    <stop offset="100%" stop-color="#0f172a"/>
+  </radialGradient>
+  <linearGradient id="f3_4_cyl_v" x1="0%" y1="0%" x2="0%" y2="100%">
+    <stop offset="0%" stop-color="var(--svg-sph-mid, #cbd5e1)"/>
+    <stop offset="32%" stop-color="var(--svg-sph-hi, #f1f5f9)"/>
+    <stop offset="75%" stop-color="var(--svg-sph-mid, #cbd5e1)"/>
+    <stop offset="100%" stop-color="var(--svg-sph-lo, #94a3b8)"/>
+  </linearGradient>
+  <linearGradient id="f3_4_cyl_h" x1="0%" y1="0%" x2="100%" y2="0%">
+    <stop offset="0%" stop-color="var(--svg-sph-lo, #94a3b8)"/>
+    <stop offset="35%" stop-color="var(--svg-sph-hi, #f1f5f9)"/>
+    <stop offset="100%" stop-color="var(--svg-sph-mid, #cbd5e1)"/>
+  </linearGradient>
+  <pattern id="f3_4_hatch" width="6" height="6" patternTransform="rotate(45 0 0)" patternUnits="userSpaceOnUse">
+    <line x1="0" y1="0" x2="0" y2="6" stroke="var(--svg-ink, #475569)" stroke-width="0.9" opacity="0.45"/>
+  </pattern>
+</defs>
+  <path d="M 226.0 123.4 L 224.5 121.3 L 221.6 119.3 L 218.6 117.2 L 215.6 115.2 L 212.6 113.2 L 209.6 111.3 L 206.5 109.4 L 203.4 107.5 L 200.3 105.7 L 197.2 103.9 L 194.1 102.2 L 190.9 100.4 L 187.7 98.8 L 184.5 97.2 L 181.2 95.6 L 178.0 94.1 L 174.7 92.6 L 171.4 91.2 L 168.1 89.8 L 164.7 88.5 L 161.4 87.2 L 158.0 86.0 L 154.6 84.8 L 151.1 83.7 L 147.7 82.6 L 144.3 81.6 L 140.8 80.6 L 137.3 79.7 L 133.8 78.9 L 130.3 78.0" class="wire-thin" stroke-width="1.35"/>
+  <path d="M -5.2 -3.02 L 1.82 0 L -5.2 3.02 L -3.38 0 Z" transform="translate(182.9,96.4) rotate(-153.9)" class="ink-fill"/>
+  <path d="M 209.9 250.0 L 209.6 247.2 L 209.4 243.6 L 209.1 240.1 L 208.8 236.5 L 208.6 232.9 L 208.3 229.3 L 208.0 225.7 L 207.7 222.1 L 207.4 218.5 L 207.1 214.9 L 206.7 211.4 L 206.3 207.8 L 205.8 204.2 L 205.3 200.6 L 204.7 197.1 L 204.1 193.5 L 203.4 190.0 L 202.7 186.5 L 201.9 183.0 L 201.0 179.5 L 200.0 176.0 L 199.0 172.6 L 197.9 169.1 L 196.7 165.7 L 195.5 162.4 L 194.1 159.0 L 192.7 155.7 L 191.2 152.4 L 189.7 149.2 L 188.0 146.0 L 186.3 142.8 L 184.5 139.7 L 182.6 136.6 L 180.7 133.6 L 178.7 130.6 L 176.6 127.7 L 174.5 124.8 L 172.3 121.9 L 170.0 119.1 L 167.7 116.4 L 165.3 113.7 L 162.9 111.0 L 160.4 108.4 L 157.9 105.9 L 155.3 103.3 L 152.6 100.9 L 150.0 98.5 L 147.3 96.1 L 144.5 93.8 L 141.7 91.5 L 138.9 89.3 L 136.0 87.1 L 133.1 85.0 L 130.2 82.9 L 128.7 81.8" class="wire-thin" stroke-width="1.35"/>
+  <path d="M -5.2 -3.02 L 1.82 0 L -5.2 3.02 L -3.38 0 Z" transform="translate(194.1,159.0) rotate(-112.1)" class="ink-fill"/>
+  <path d="M 126.5 202.8 L 130.0 203.8 L 133.5 204.0 L 137.1 203.3 L 140.4 202.0 L 143.5 200.1 L 146.2 197.7 L 148.5 195.0 L 150.5 192.0 L 152.2 188.9 L 153.6 185.5 L 154.7 182.1 L 155.6 178.6 L 156.2 175.1 L 156.6 171.5 L 156.8 167.9 L 156.8 164.3 L 156.6 160.7 L 156.3 157.1 L 155.8 153.6 L 155.2 150.0 L 154.4 146.5 L 153.6 143.0 L 152.6 139.5 L 151.6 136.1 L 150.4 132.7 L 149.2 129.3 L 147.9 125.9 L 146.5 122.6 L 145.1 119.3 L 143.6 116.0 L 142.0 112.8 L 140.4 109.6 L 138.7 106.4 L 137.0 103.2 L 135.2 100.1 L 133.4 97.0 L 131.6 93.9 L 129.7 90.8 L 127.8 87.8 L 125.8 84.7" class="wire-thin" stroke-width="1.35"/>
+  <path d="M -5.2 -3.02 L 1.82 0 L -5.2 3.02 L -3.38 0 Z" transform="translate(155.8,153.6) rotate(-98.2)" class="ink-fill"/>
+  <path d="M 125.1 191.0 L 126.6 187.7 L 127.8 184.3 L 128.7 180.9 L 129.5 177.3 L 130.1 173.8 L 130.5 170.2 L 130.8 166.6 L 130.9 163.0 L 131.0 159.4 L 131.0 155.8 L 130.9 152.2 L 130.8 148.6 L 130.6 145.0 L 130.3 141.5 L 130.0 137.9 L 129.6 134.3 L 129.2 130.7 L 128.8 127.1 L 128.3 123.6 L 127.8 120.0 L 127.3 116.4 L 126.8 112.9 L 126.2 109.3 L 125.6 105.8 L 125.0 102.2 L 124.4 98.7 L 123.7 95.1 L 123.1 91.6 L 122.4 88.1 L 122.0 86.3" class="wire-thin" stroke-width="1.35"/>
+  <path d="M -5.2 -3.02 L 1.82 0 L -5.2 3.02 L -3.38 0 Z" transform="translate(130.3,141.5) rotate(-94.5)" class="ink-fill"/>
+  <path d="M 114.9 191.0 L 113.4 187.7 L 112.2 184.3 L 111.3 180.9 L 110.5 177.3 L 109.9 173.8 L 109.5 170.2 L 109.2 166.6 L 109.1 163.0 L 109.0 159.4 L 109.0 155.8 L 109.1 152.2 L 109.2 148.6 L 109.4 145.0 L 109.7 141.5 L 110.0 137.9 L 110.4 134.3 L 110.8 130.7 L 111.2 127.1 L 111.7 123.6 L 112.2 120.0 L 112.7 116.4 L 113.2 112.9 L 113.8 109.3 L 114.4 105.8 L 115.0 102.2 L 115.6 98.7 L 116.3 95.1 L 116.9 91.6 L 117.6 88.1 L 118.0 86.3" class="wire-thin" stroke-width="1.35"/>
+  <path d="M -5.2 -3.02 L 1.82 0 L -5.2 3.02 L -3.38 0 Z" transform="translate(109.7,141.5) rotate(-85.5)" class="ink-fill"/>
+  <path d="M 113.5 202.8 L 110.0 203.8 L 106.5 204.0 L 102.9 203.3 L 99.6 202.0 L 96.5 200.1 L 93.8 197.7 L 91.5 195.0 L 89.5 192.0 L 87.8 188.9 L 86.4 185.5 L 85.3 182.1 L 84.4 178.6 L 83.8 175.1 L 83.4 171.5 L 83.2 167.9 L 83.2 164.3 L 83.4 160.7 L 83.7 157.1 L 84.2 153.6 L 84.8 150.0 L 85.6 146.5 L 86.4 143.0 L 87.4 139.5 L 88.4 136.1 L 89.6 132.7 L 90.8 129.3 L 92.1 125.9 L 93.5 122.6 L 94.9 119.3 L 96.4 116.0 L 98.0 112.8 L 99.6 109.6 L 101.3 106.4 L 103.0 103.2 L 104.8 100.1 L 106.6 97.0 L 108.4 93.9 L 110.3 90.8 L 112.2 87.8 L 114.2 84.7" class="wire-thin" stroke-width="1.35"/>
+  <path d="M -5.2 -3.02 L 1.82 0 L -5.2 3.02 L -3.38 0 Z" transform="translate(84.2,153.6) rotate(-81.8)" class="ink-fill"/>
+  <path d="M 30.1 250.0 L 30.4 247.2 L 30.6 243.6 L 30.9 240.1 L 31.2 236.5 L 31.4 232.9 L 31.7 229.3 L 32.0 225.7 L 32.3 222.1 L 32.6 218.5 L 32.9 214.9 L 33.3 211.4 L 33.7 207.8 L 34.2 204.2 L 34.7 200.6 L 35.3 197.1 L 35.9 193.5 L 36.6 190.0 L 37.3 186.5 L 38.1 183.0 L 39.0 179.5 L 40.0 176.0 L 41.0 172.6 L 42.1 169.1 L 43.3 165.7 L 44.5 162.4 L 45.9 159.0 L 47.3 155.7 L 48.8 152.4 L 50.3 149.2 L 52.0 146.0 L 53.7 142.8 L 55.5 139.7 L 57.4 136.6 L 59.3 133.6 L 61.3 130.6 L 63.4 127.7 L 65.5 124.8 L 67.7 121.9 L 70.0 119.1 L 72.3 116.4 L 74.7 113.7 L 77.1 111.0 L 79.6 108.4 L 82.1 105.9 L 84.7 103.3 L 87.4 100.9 L 90.0 98.5 L 92.7 96.1 L 95.5 93.8 L 98.3 91.5 L 101.1 89.3 L 104.0 87.1 L 106.9 85.0 L 109.8 82.9 L 111.3 81.8" class="wire-thin" stroke-width="1.35"/>
+  <path d="M -5.2 -3.02 L 1.82 0 L -5.2 3.02 L -3.38 0 Z" transform="translate(45.9,159.0) rotate(-67.9)" class="ink-fill"/>
+  <path d="M 14.0 123.4 L 15.5 121.3 L 18.4 119.3 L 21.4 117.2 L 24.4 115.2 L 27.4 113.2 L 30.4 111.3 L 33.5 109.4 L 36.6 107.5 L 39.7 105.7 L 42.8 103.9 L 45.9 102.2 L 49.1 100.4 L 52.3 98.8 L 55.5 97.2 L 58.8 95.6 L 62.0 94.1 L 65.3 92.6 L 68.6 91.2 L 71.9 89.8 L 75.3 88.5 L 78.6 87.2 L 82.0 86.0 L 85.4 84.8 L 88.9 83.7 L 92.3 82.6 L 95.7 81.6 L 99.2 80.6 L 102.7 79.7 L 106.2 78.9 L 109.7 78.0" class="wire-thin" stroke-width="1.35"/>
+  <path d="M -5.2 -3.02 L 1.82 0 L -5.2 3.02 L -3.38 0 Z" transform="translate(57.1,96.4) rotate(-26.1)" class="ink-fill"/>
+  <path d="M 14.0 71.6 L 16.4 71.3 L 20.0 71.0 L 23.6 70.7 L 27.2 70.4 L 30.8 70.2 L 34.4 70.0 L 38.0 69.9 L 41.6 69.7 L 45.2 69.6 L 48.8 69.5 L 52.4 69.5 L 56.0 69.5 L 59.6 69.5 L 63.2 69.6 L 66.8 69.6 L 70.4 69.8 L 73.9 69.9 L 77.5 70.2 L 81.1 70.4 L 84.7 70.7 L 88.3 71.0 L 91.9 71.4 L 95.5 71.8 L 99.0 72.3 L 102.6 72.8 L 106.2 73.3 L 109.7 74.0" class="wire-thin" stroke-width="1.35"/>
+  <path d="M -5.2 -3.02 L 1.82 0 L -5.2 3.02 L -3.38 0 Z" transform="translate(59.6,69.5) rotate(0.5)" class="ink-fill"/>
+  <path d="M 14.0 21.7 L 16.3 23.0 L 19.6 24.4 L 22.9 25.7 L 26.3 27.1 L 29.6 28.5 L 32.9 29.9 L 36.2 31.3 L 39.5 32.8 L 42.8 34.2 L 46.1 35.7 L 49.4 37.2 L 52.7 38.7 L 55.9 40.2 L 59.2 41.7 L 62.4 43.3 L 65.7 44.8 L 68.9 46.4 L 72.1 48.0 L 75.3 49.6 L 78.5 51.3 L 81.7 53.0 L 84.9 54.7 L 88.1 56.4 L 91.2 58.1 L 94.3 59.9 L 97.5 61.7 L 100.6 63.5 L 103.6 65.4 L 106.7 67.3 L 109.8 69.2 L 111.3 70.2" class="wire-thin" stroke-width="1.35"/>
+  <path d="M -5.2 -3.02 L 1.82 0 L -5.2 3.02 L -3.38 0 Z" transform="translate(60.8,42.5) rotate(25.4)" class="ink-fill"/>
+  <path d="M 70.6 10.0 L 72.9 12.8 L 75.2 15.5 L 77.4 18.3 L 79.7 21.2 L 81.9 24.0 L 84.2 26.8 L 86.4 29.6 L 88.6 32.5 L 90.8 35.3 L 93.0 38.2 L 95.2 41.0 L 97.3 43.9 L 99.5 46.8 L 101.6 49.7 L 103.8 52.6 L 105.9 55.5 L 108.0 58.4 L 110.1 61.4 L 112.1 64.3 L 114.2 67.3" class="wire-thin" stroke-width="1.35"/>
+  <path d="M -5.2 -3.02 L 1.82 0 L -5.2 3.02 L -3.38 0 Z" transform="translate(91.9,36.7) rotate(52.4)" class="ink-fill"/>
+  <path d="M 105.7 10.0 L 106.5 12.9 L 107.3 16.4 L 108.1 20.0 L 108.9 23.5 L 109.7 27.0 L 110.5 30.5 L 111.2 34.0 L 112.0 37.5 L 112.8 41.0 L 113.5 44.6 L 114.3 48.1 L 115.0 51.6 L 115.8 55.1 L 116.5 58.6 L 117.2 62.2 L 118.0 65.7" class="wire-thin" stroke-width="1.35"/>
+  <path d="M -5.2 -3.02 L 1.82 0 L -5.2 3.02 L -3.38 0 Z" transform="translate(111.6,35.8) rotate(77.6)" class="ink-fill"/>
+  <path d="M 134.3 10.0 L 133.5 12.9 L 132.7 16.4 L 131.9 20.0 L 131.1 23.5 L 130.3 27.0 L 129.5 30.5 L 128.8 34.0 L 128.0 37.5 L 127.2 41.0 L 126.5 44.6 L 125.7 48.1 L 125.0 51.6 L 124.2 55.1 L 123.5 58.6 L 122.8 62.2 L 122.0 65.7" class="wire-thin" stroke-width="1.35"/>
+  <path d="M -5.2 -3.02 L 1.82 0 L -5.2 3.02 L -3.38 0 Z" transform="translate(128.4,35.8) rotate(102.4)" class="ink-fill"/>
+  <path d="M 169.4 10.0 L 167.1 12.8 L 164.8 15.5 L 162.6 18.3 L 160.3 21.2 L 158.1 24.0 L 155.8 26.8 L 153.6 29.6 L 151.4 32.5 L 149.2 35.3 L 147.0 38.2 L 144.8 41.0 L 142.7 43.9 L 140.5 46.8 L 138.4 49.7 L 136.2 52.6 L 134.1 55.5 L 132.0 58.4 L 129.9 61.4 L 127.9 64.3 L 125.8 67.3" class="wire-thin" stroke-width="1.35"/>
+  <path d="M -5.2 -3.02 L 1.82 0 L -5.2 3.02 L -3.38 0 Z" transform="translate(148.1,36.7) rotate(127.6)" class="ink-fill"/>
+  <path d="M 226.0 21.7 L 223.7 23.0 L 220.4 24.4 L 217.1 25.7 L 213.7 27.1 L 210.4 28.5 L 207.1 29.9 L 203.8 31.3 L 200.5 32.8 L 197.2 34.2 L 193.9 35.7 L 190.6 37.2 L 187.3 38.7 L 184.1 40.2 L 180.8 41.7 L 177.6 43.3 L 174.3 44.8 L 171.1 46.4 L 167.9 48.0 L 164.7 49.6 L 161.5 51.3 L 158.3 53.0 L 155.1 54.7 L 151.9 56.4 L 148.8 58.1 L 145.7 59.9 L 142.5 61.7 L 139.4 63.5 L 136.4 65.4 L 133.3 67.3 L 130.2 69.2 L 128.7 70.2" class="wire-thin" stroke-width="1.35"/>
+  <path d="M -5.2 -3.02 L 1.82 0 L -5.2 3.02 L -3.38 0 Z" transform="translate(179.2,42.5) rotate(154.6)" class="ink-fill"/>
+  <path d="M 226.0 71.6 L 223.6 71.3 L 220.0 71.0 L 216.4 70.7 L 212.8 70.4 L 209.2 70.2 L 205.6 70.0 L 202.0 69.9 L 198.4 69.7 L 194.8 69.6 L 191.2 69.5 L 187.6 69.5 L 184.0 69.5 L 180.4 69.5 L 176.8 69.6 L 173.2 69.6 L 169.6 69.8 L 166.1 69.9 L 162.5 70.2 L 158.9 70.4 L 155.3 70.7 L 151.7 71.0 L 148.1 71.4 L 144.5 71.8 L 141.0 72.3 L 137.4 72.8 L 133.8 73.3 L 130.3 74.0" class="wire-thin" stroke-width="1.35"/>
+  <path d="M -5.2 -3.02 L 1.82 0 L -5.2 3.02 L -3.38 0 Z" transform="translate(180.4,69.5) rotate(179.5)" class="ink-fill"/>
+  <circle cx="120.0" cy="76.0" r="11" fill="url(#f3_4_charge)" stroke="var(--svg-ink,#111827)" stroke-width="1.3"/>
+  <circle cx="120.0" cy="198.0" r="10.5" fill="url(#f3_4_charge)" stroke="var(--svg-ink,#111827)" stroke-width="1.3"/>
+  <text x="120.0" y="52.0" class="lbl" text-anchor="middle" style="font-size:15px"><tspan style="font-style:italic">q</tspan><tspan dy="3.5" style="font-size:10.8px;font-style:normal">1</tspan></text>
+  <text x="120.0" y="223.0" class="lbl" text-anchor="middle" style="font-size:15px"><tspan style="font-style:italic">q</tspan><tspan dy="3.5" style="font-size:10.8px;font-style:normal">2</tspan></text>
+</svg>
