@@ -1101,9 +1101,9 @@ window.SBT_CKTH_QUESTIONS = [
       "C": "$I_{1}$ + $I_{3}$ = $I_{2}$.",
       "D": "$I_{1}$ + $I_{2}$ + $I_{3}$ = 0"
     },
-    "answer": "D",
-    "bookKey": "D",
-    "solution": "Quan sát chiều các mũi tên trên hình vẽ:\n• $I_1$ đi sang phải (rời nút $M$).\n• $I_2$ đi sang phải (rời nút $M$).\n• $I_3$ ở nhánh trên–phải hướng sang trái vào $N$, tức chạy theo chiều từ $M$ xuống dưới qua $R$ rồi vòng lên trên vào $E_3$ ⇒ $I_3$ cũng **rời nút $M$**.\nVì cả ba dòng cùng hướng ra khỏi nút $M$, định luật Kirchhoff 1 tại nút $M$ cho:\n$$I_1 + I_2 + I_3 = 0$$",
+    "answer": "A",
+    "bookKey": "A",
+    "solution": "Quan sát chiều các mũi tên trên hình vẽ:\n• $I_1$ đi sang trái từ nhánh trên vào nút $M$ (**đi vào nút $M$**).\n• $I_2$ đi sang trái từ nhánh giữa vào nút $M$ (**đi vào nút $M$**).\n• $I_3$ ở nhánh trên–phải đi sang trái vào $N$, tức chạy từ nút $M$ đi xuống qua $R$ rồi vòng lên trên vào $E_3$ (**đi ra khỏi nút $M$**).\nÁp dụng định luật Kirchhoff 1 tại nút $M$ ($\\sum I_{\\text{vào}} = \\sum I_{\\text{ra}}$):\n$$I_1 + I_2 = I_3$$",
     "figure": "CK.20"
   },
   {
@@ -1865,9 +1865,9 @@ window.SBT_CKTH_QUESTIONS = [
       "C": "– $E_{2}$ – $E_{3}$ - $I_{3}$ (R + $r_{3}$) + $I_{2}r_{2}$ = 0",
       "D": "– $E_{2}$ – $E_{3}$ + $I_{3}$ (R + $r_{3}$) - $I_{2}r_{2}$ = 0"
     },
-    "answer": "D",
-    "bookKey": "D",
-    "solution": "Đi theo chiều vòng kín **(2)** (ngược chiều kim đồng hồ trên hình):\n• Qua nhánh trên–phải ($E_3, r_3$) đi sang trái: cùng chiều $I_3$ ($+I_3 r_3$), đi từ cực âm ($-$) sang cực dương ($+$) của $E_3$ ($-E_3$).\n• Qua nhánh giữa ($E_2, r_2$) đi sang trái: **ngược chiều** $I_2$ ($-I_2 r_2$), đi từ cực âm ($-$) sang cực dương ($+$) của $E_2$ ($-E_2$).\n• Qua nhánh dưới ($R$) đi sang phải: cùng chiều $I_3$ ($+I_3 R$).\nCộng lại theo phương trình Kirchhoff 2 ($\\sum IR - \\sum E = 0$):\n$$-E_2 - E_3 + I_3(R + r_3) - I_2 r_2 = 0$$",
+    "answer": "A",
+    "bookKey": "A",
+    "solution": "Đi theo chiều vòng kín **(2)** (ngược chiều kim đồng hồ trên hình):\n• Qua nhánh trên–phải ($E_3, r_3$) đi sang trái: **cùng chiều** $I_3$ ($+I_3 r_3$), đi từ cực âm ($-$) sang cực dương ($+$) của $E_3$ ($-E_3$).\n• Qua nhánh giữa ($E_2, r_2$) đi sang trái: **cùng chiều** $I_2$ ($+I_2 r_2$), đi từ cực âm ($-$) sang cực dương ($+$) của $E_2$ ($-E_2$).\n• Qua nhánh dưới ($R$) đi sang phải: **cùng chiều** $I_3$ ($+I_3 R$).\nCộng lại theo phương trình Kirchhoff 2 ($\\sum IR - \\sum E = 0$):\n$$-E_2 - E_3 + I_3(R + r_3) + I_2 r_2 = 0$$",
     "figure": "CK.20"
   },
   {
@@ -2536,9 +2536,9 @@ window.SBT_CKTH_QUESTIONS = [
       "C": "– $E_{2}$ – $E_{3}$ + $I_{3}$ (R + $r_{3}$) - $I_{2}r_{2}$ = 0.",
       "D": "– $E_{2}$ – $E_{3}$ + $I_{3}$ (R + $r_{3}$) + $I_{2}r_{2}$ = 0."
     },
-    "answer": "C",
-    "bookKey": "C",
-    "solution": "Đi dọc theo vòng kín **(2)** (ngược chiều kim đồng hồ):\n• Qua $E_3, r_3$ sang trái: cùng chiều $I_3$ ($+I_3 r_3$), đi từ cực $-$ sang cực $+$ ($-E_3$).\n• Qua $E_2, r_2$ sang trái: ngược chiều $I_2$ ($-I_2 r_2$), đi từ cực $-$ sang cực $+$ ($-E_2$).\n• Qua $R$ sang phải: cùng chiều $I_3$ ($+I_3 R$).\nPhương trình Kirchhoff 2 cho vòng (2):\n$$-E_2 - E_3 + I_3(R + r_3) - I_2 r_2 = 0$$",
+    "answer": "D",
+    "bookKey": "D",
+    "solution": "Đi dọc theo vòng kín **(2)** (ngược chiều kim đồng hồ):\n• Qua $E_3, r_3$ sang trái: cùng chiều $I_3$ ($+I_3 r_3$), đi từ cực $-$ sang cực $+$ ($-E_3$).\n• Qua $E_2, r_2$ sang trái: cùng chiều $I_2$ ($+I_2 r_2$), đi từ cực $-$ sang cực $+$ ($-E_2$).\n• Qua $R$ sang phải: cùng chiều $I_3$ ($+I_3 R$).\nPhương trình Kirchhoff 2 cho vòng (2):\n$$-E_2 - E_3 + I_3(R + r_3) + I_2 r_2 = 0$$",
     "figure": "CK.20"
   }
 ];
