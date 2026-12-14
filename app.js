@@ -11,8 +11,10 @@
   const CKTH_EXAMS = window.SBT_CKTH_EXAMS || [];
   const CKTH_QUESTIONS = window.SBT_CKTH_QUESTIONS || [];
   const CKTH_EXAM_MAP = Object.fromEntries(CKTH_EXAMS.map(ex => [ex.code.toLowerCase(), ex]));
+  const LADDER60_TIERS = window.SBT_LADDER60_TIERS || [];
+  const LADDER60_QUESTIONS = window.SBT_LADDER60 || [];
   const HARD_MAP_BY_BASE = Object.fromEntries(HARD_QUESTIONS.map(q => [q.baseId, q]));
-  const Q_MAP = Object.fromEntries([...ALL_QUESTIONS, ...HARD_QUESTIONS, ...CKTH_QUESTIONS].map(q => [q.id, q]));
+  const Q_MAP = Object.fromEntries([...ALL_QUESTIONS, ...HARD_QUESTIONS, ...CKTH_QUESTIONS, ...LADDER60_QUESTIONS].map(q => [q.id, q]));
   const CORE_VIDEO_LIST = window.SBT_CORE_VIDEO_LIST || [];
   const CORE_MAP = window.SBT_CORE_MAP || {};
   const CORE_QUESTIONS = CORE_VIDEO_LIST.map(item => Q_MAP[item.id]).filter(Boolean);
@@ -189,6 +191,7 @@
     wb: { ch: 'all', section: 'all', flt: 'all', q: '', page: 1, perPage: 20, revealAll: false },
     core: { set: 'video', ch: 'all', flt: 'all', q: '', revealAll: false, openAlerts: {} },
     ckth: { active: false, exam: 'all', ch: 'all', flt: 'all', q: '', revealAll: false },
+    ladder: { active: false, tier: 'all', ch: 'all', flt: 'all', q: '', revealAll: false },
     collapsedSol: {},
     theoryCh: 3,
     atlasCh: 'all',
@@ -361,7 +364,8 @@
           <h2>Hệ Thống Ôn Thi Cuối Kỳ Toàn Diện Từ Sách Bài Tập</h2>
           <p>Toàn bộ <strong>259 câu trắc nghiệm SBT</strong>, <strong>${st.coreTotal} câu trọng tâm 3 video</strong>, <strong>5 đề CKTH1–CKTH5 chính thức (${CKTH_QUESTIONS.length} câu + ảnh gốc)</strong> và <strong>92 hình vẽ vector</strong> — lời giải kiểm chứng Python 100%.</p>
           <div class="hero-cta-row">
-            <button class="btn btn-primary" id="dash-open-ckth">🎯 Bộ 5 Đề CKTH1–CKTH5 (${CKTH_QUESTIONS.length} câu)</button>
+            <button class="btn btn-primary" id="dash-open-ladder">🚀 Đề 60 Câu: Dễ → Khó</button>
+            <button class="btn" id="dash-open-ckth">🎯 Bộ 5 Đề CKTH1–CKTH5 (${CKTH_QUESTIONS.length} câu)</button>
             <button class="btn" id="dash-open-core">★ Ôn Thi Trọng Tâm (${st.coreTotal} câu Video)</button>
             <button class="btn" id="dash-start-exam">Thi thử chuẩn IUH (25 câu · 45p)</button>
             <button class="btn" id="dash-open-wb">Mở Sách Bài Tập (259 câu)</button>
@@ -425,6 +429,10 @@
           <div class="card">
             <h3 style="margin:0 0 12px; font-size:1.02rem">Lộ trình ôn tập thông minh</h3>
             <div style="display:flex; flex-direction:column; gap:9px">
+              <button class="btn" style="justify-content:space-between; border-color:rgba(67,56,202,0.42); background:rgba(67,56,202,0.08)" id="dash-quick-ladder">
+                <span><strong>🚀 Đề Phân Tầng 60 Câu Từ Dễ Đến Khó (4 Mức · Video + CKTH)</strong></span>
+                <span class="badge badge-tier2">${LADDER60_QUESTIONS.filter(q => Boolean(state.answers[q.id])).length}/${LADDER60_QUESTIONS.length}</span>
+              </button>
               <button class="btn" style="justify-content:space-between; border-color:rgba(15,118,110,0.4); background:rgba(15,118,110,0.08)" id="dash-quick-ckth">
                 <span><strong>🎯 Bộ 5 Đề Thi Cuối Kỳ CKTH1–CKTH5 (125 câu + 68 ảnh gốc)</strong></span>
                 <span class="badge badge-ckth">${CKTH_QUESTIONS.filter(q => Boolean(state.answers[q.id])).length}/${CKTH_QUESTIONS.length}</span>
@@ -468,8 +476,10 @@
       </div>
     `;
 
-    el.querySelector('#dash-open-ckth').addEventListener('click', () => { ui.ckth.active = false; ui.exam = null; switchTab('exam'); });
-    el.querySelector('#dash-quick-ckth').addEventListener('click', () => { ui.ckth.active = false; ui.exam = null; switchTab('exam'); });
+    el.querySelector('#dash-open-ladder').addEventListener('click', () => { ui.ckth.active = false; ui.ladder.active = false; ui.exam = null; switchTab('exam'); });
+    el.querySelector('#dash-quick-ladder').addEventListener('click', () => { ui.ckth.active = false; ui.ladder = { active: true, tier: 'all', ch: 'all', flt: 'all', q: '', revealAll: false }; ui.exam = null; switchTab('exam'); });
+    el.querySelector('#dash-open-ckth').addEventListener('click', () => { ui.ckth.active = false; ui.ladder.active = false; ui.exam = null; switchTab('exam'); });
+    el.querySelector('#dash-quick-ckth').addEventListener('click', () => { ui.ckth.active = false; ui.ladder.active = false; ui.exam = null; switchTab('exam'); });
     el.querySelector('#dash-open-core').addEventListener('click', () => switchTab('core'));
     el.querySelector('#dash-quick-core').addEventListener('click', () => switchTab('core'));
     el.querySelector('#dash-start-exam').addEventListener('click', () => { switchTab('exam'); startPresetExam('iuh_final'); });
@@ -902,13 +912,13 @@
   }
 
   function buildQuestionCardHtml(q, opts = {}) {
-    const mode = opts.mode || 'workbook'; // 'workbook' | 'core' | 'ckth' | 'exam' | 'review'
-    const isPractice = mode === 'workbook' || mode === 'core' || mode === 'ckth';
+    const mode = opts.mode || 'workbook'; // 'workbook' | 'core' | 'ckth' | 'ladder' | 'exam' | 'review'
+    const isPractice = mode === 'workbook' || mode === 'core' || mode === 'ckth' || mode === 'ladder';
     const correctAns = expectedAnswer(q);
     const chosen = isPractice ? state.answers[q.id] : opts.chosen;
     const isExamLocked = mode === 'exam' && Boolean(opts.examLocked);
     const isPracLocked = isPractice && Boolean(state.locked[q.id]);
-    const revealAllMode = mode === 'core' ? ui.core.revealAll : (mode === 'ckth' ? ui.ckth.revealAll : ui.wb.revealAll);
+    const revealAllMode = mode === 'core' ? ui.core.revealAll : (mode === 'ckth' ? ui.ckth.revealAll : (mode === 'ladder' ? ui.ladder.revealAll : ui.wb.revealAll));
     const revealed = mode === 'review' || isExamLocked || (isPractice && (Boolean(chosen) || isPracLocked || revealAllMode));
     const isOptDisabled = mode === 'review' || isExamLocked || (isPractice && (Boolean(chosen) || isPracLocked || revealAllMode));
     const solVisible = revealed && !ui.collapsedSol[q.id];
@@ -967,10 +977,10 @@
     const headerLabel = opts.examIdx != null
       ? (mode === 'exam'
           ? `Câu ${opts.examIdx + 1}`
-          : (q.examCode
+          : (q.examCode || q.tier
               ? `Câu ${opts.examIdx + 1} (${q.id})`
               : (q.baseId ? `Câu ${opts.examIdx + 1} (${q.id} · Gốc ${q.baseId})` : `Câu ${opts.examIdx + 1} (SBT ${q.id})`)))
-      : (q.examCode ? `${q.examCode} · Câu ${q.localNum}` : `Câu ${q.id}`);
+      : (q.examCode ? `${q.examCode} · Câu ${q.localNum}` : (q.tier ? `Câu ${q.ladderNum} (${q.id})` : `Câu ${q.id}`));
     const diffBadge = (q.answer !== q.bookKey)
       ? (revealed
           ? `<span class="badge badge-errata" title="Đáp án chuẩn Vật lý khác đáp án in cuối sách">Đính chính: Lý=${q.answer} · SBT=${q.bookKey}</span>`
@@ -981,6 +991,12 @@
       : '';
     const ckthBadge = (q.examCode && mode !== 'exam')
       ? `<span class="badge badge-ckth">Đề ${escapeAttr(q.examCode)} · Mã ${escapeAttr(q.paperId)}</span>`
+      : '';
+    const tierBadge = q.tier
+      ? `<span class="badge badge-tier${q.tier}">${escapeAttr(q.tierLabel)}</span>`
+      : '';
+    const sourceFormBadge = (q.sourceForm && mode !== 'exam')
+      ? `<span class="badge">${escapeAttr(q.sourceForm)}</span>`
       : '';
     const hardBadge = q.hardTag
       ? `<span class="badge badge-hard" title="Biến thể nâng cao dựa trên Đề thi thật IUH">${mode === 'exam' ? 'Nâng cao · Đề Khó' : `🔥 Gốc ${q.baseId} (${q.videoTime}) · ${escapeAttr(q.hardTag)}`}</span>`
@@ -1056,6 +1072,8 @@
             ${(mode !== 'exam' && q.page) ? `<span class="badge">tr. ${q.page}</span>` : ''}
             ${coreBadge}
             ${ckthBadge}
+            ${tierBadge}
+            ${sourceFormBadge}
             ${hardBadge}
             ${(q.starred && !q.hardTag) ? '<span class="badge badge-star">Nâng cao (*)</span>' : ''}
             ${q.figure ? `<span class="badge badge-fig">Hình ${q.figure}</span>` : (q.img ? '<span class="badge badge-fig">Hình gốc</span>' : '')}
@@ -1168,8 +1186,8 @@
       btn.addEventListener('click', () => {
         const qid = btn.dataset.qid, opt = btn.dataset.opt;
         const cardEl = btn.closest('.q-card');
-        if (mode === 'workbook' || mode === 'core' || mode === 'ckth') {
-          const revealAllMode = mode === 'core' ? ui.core.revealAll : (mode === 'ckth' ? ui.ckth.revealAll : ui.wb.revealAll);
+        if (mode === 'workbook' || mode === 'core' || mode === 'ckth' || mode === 'ladder') {
+          const revealAllMode = mode === 'core' ? ui.core.revealAll : (mode === 'ckth' ? ui.ckth.revealAll : (mode === 'ladder' ? ui.ladder.revealAll : ui.wb.revealAll));
           if (state.answers[qid] || state.locked[qid] || revealAllMode) {
             showToast('Câu này đã xem/chốt đáp án — không được phép sửa đáp án.', 'err');
             return;
@@ -1195,7 +1213,7 @@
             } else {
               replaceCardInPlace(cardEl, Q_MAP[qid], { mode: 'core' });
             }
-          } else {
+          } else if (mode === 'ckth') {
             refreshCkthStudyStatsOnly();
             if (ui.ckth.flt === 'unanswered' || ui.ckth.flt === 'wrong') {
               const y = window.scrollY;
@@ -1203,6 +1221,15 @@
               window.scrollTo({ top: y, behavior: 'instant' });
             } else {
               replaceCardInPlace(cardEl, Q_MAP[qid], { mode: 'ckth' });
+            }
+          } else {
+            refreshLadderStudyStatsOnly();
+            if (ui.ladder.flt === 'unanswered' || ui.ladder.flt === 'wrong') {
+              const y = window.scrollY;
+              renderLadderStudyListOnly();
+              window.scrollTo({ top: y, behavior: 'instant' });
+            } else {
+              replaceCardInPlace(cardEl, Q_MAP[qid], { mode: 'ladder' });
             }
           }
         } else if (mode === 'exam' && ui.exam && !ui.exam.submitted) {
@@ -1266,6 +1293,8 @@
           replaceCardInPlace(cardEl, Q_MAP[id], { mode: 'core' });
         } else if (mode === 'ckth') {
           replaceCardInPlace(cardEl, Q_MAP[id], { mode: 'ckth' });
+        } else if (mode === 'ladder') {
+          replaceCardInPlace(cardEl, Q_MAP[id], { mode: 'ladder' });
         } else if (mode === 'review' && ui.exam) {
           const examIdx = Number(cardEl?.dataset.examIdx);
           replaceCardInPlace(cardEl, Q_MAP[id], {
@@ -1283,8 +1312,8 @@
       btn.addEventListener('click', () => {
         const qid = btn.dataset.toggleSol;
         const cardEl = btn.closest('.q-card');
-        if (mode === 'workbook' || mode === 'core' || mode === 'ckth') {
-          const revealAllMode = mode === 'core' ? ui.core.revealAll : (mode === 'ckth' ? ui.ckth.revealAll : ui.wb.revealAll);
+        if (mode === 'workbook' || mode === 'core' || mode === 'ckth' || mode === 'ladder') {
+          const revealAllMode = mode === 'core' ? ui.core.revealAll : (mode === 'ckth' ? ui.ckth.revealAll : (mode === 'ladder' ? ui.ladder.revealAll : ui.wb.revealAll));
           const alreadyRevealed = Boolean(state.answers[qid] || state.locked[qid] || revealAllMode);
           if (!alreadyRevealed) {
             state.locked[qid] = true;
@@ -1292,6 +1321,7 @@
             saveState();
             if (mode === 'core') refreshCoreSummaryOnly();
             else if (mode === 'ckth') refreshCkthStudyStatsOnly();
+            else if (mode === 'ladder') refreshLadderStudyStatsOnly();
             replaceCardInPlace(cardEl, Q_MAP[qid], { mode });
             showToast(`Đã xem đáp án Câu ${qid} — khóa chọn/sửa đáp án câu này.`, 'info');
             return;
@@ -1362,7 +1392,20 @@
 
   function startPresetExam(presetId) {
     let qs = [], title = '', mins = 45;
-    if (CKTH_EXAM_MAP[presetId]) {
+    if (presetId === 'ladder60') {
+      title = 'Đề Thi 60 Câu Phân Tầng: Từ Dễ Đến Khó (4 Mức Độ)';
+      mins = 90;
+      qs = LADDER60_QUESTIONS.slice();
+    } else if (presetId === 'ladder25') {
+      title = 'Đề Rút Gọn 25 Câu Phân Tầng Dễ → Khó (4 Mức Độ)';
+      mins = 45;
+      qs = [
+        ...shuffle(LADDER60_QUESTIONS.filter(q => q.tier === 1)).slice(0, 6),
+        ...shuffle(LADDER60_QUESTIONS.filter(q => q.tier === 2)).slice(0, 7),
+        ...shuffle(LADDER60_QUESTIONS.filter(q => q.tier === 3)).slice(0, 7),
+        ...shuffle(LADDER60_QUESTIONS.filter(q => q.tier === 4)).slice(0, 5)
+      ];
+    } else if (CKTH_EXAM_MAP[presetId]) {
       const ex = CKTH_EXAM_MAP[presetId];
       title = ex.title;
       mins = ex.mins || 45;
@@ -1458,11 +1501,25 @@
     }, 1000);
   }
 
+  function orderExamQuestions(qs, presetId, doShufQ) {
+    const isProgressive = presetId === 'ladder60' || presetId === 'ladder25';
+    if (isProgressive) {
+      const out = [];
+      for (const t of [1, 2, 3, 4]) {
+        const grp = qs.filter(q => q.tier === t);
+        out.push(...(doShufQ ? shuffle(grp) : grp));
+      }
+      return out;
+    }
+    return doShufQ ? shuffle(qs) : qs.slice();
+  }
+
   function launchExam(title, qs, mins, presetId = null) {
     ui.ckth.active = false;
+    ui.ladder.active = false;
     const doShufQ = Boolean(state.examShuffleQ);
     const doShufO = Boolean(state.examShuffleOpts);
-    const orderedQs = doShufQ ? shuffle(qs) : qs.slice();
+    const orderedQs = orderExamQuestions(qs, presetId, doShufQ);
     const optOrders = Object.fromEntries(orderedQs.map(q => [q.id, buildOptionOrder(q, doShufO)]));
     ui.exam = {
       presetId,
@@ -1471,6 +1528,7 @@
       optOrders,
       shuffleQ: doShufQ,
       shuffleOpts: doShufO,
+      progressive: presetId === 'ladder60' || presetId === 'ladder25',
       userAns: {},
       locked: {},
       flags: {},
@@ -1492,7 +1550,7 @@
     }
     const doShufQ = Boolean(state.examShuffleQ);
     const doShufO = Boolean(state.examShuffleOpts);
-    if (doShufQ) ex.questions = shuffle(ex.questions);
+    if (doShufQ) ex.questions = orderExamQuestions(ex.questions, ex.presetId, true);
     ex.optOrders = Object.fromEntries(ex.questions.map(q => [q.id, buildOptionOrder(q, doShufO)]));
     ex.shuffleQ = doShufQ;
     ex.shuffleOpts = doShufO;
@@ -1725,11 +1783,175 @@
     renderCkthStudyListOnly();
   }
 
+  function getLadderFilteredQuestions() {
+    const kw = normText(ui.ladder.q.trim());
+    return LADDER60_QUESTIONS.filter(q => {
+      if (ui.ladder.tier !== 'all' && String(q.tier) !== ui.ladder.tier) return false;
+      if (ui.ladder.ch !== 'all' && String(q.chapter) !== ui.ladder.ch) return false;
+      const chosen = state.answers[q.id];
+      if (ui.ladder.flt === 'fig' && !q.figure) return false;
+      if (ui.ladder.flt === 'unanswered' && chosen) return false;
+      if (ui.ladder.flt === 'wrong' && (!chosen || chosen === expectedAnswer(q))) return false;
+      if (ui.ladder.flt === 'bookmark' && !state.bookmarks[q.id]) return false;
+      if (kw) {
+        const hay = normText(`${q.id} ${q.tierLabel} ${q.sourceForm || ''} ${q.section} ${q.text} ${q.options.A} ${q.options.B} ${q.options.C} ${q.options.D} ${q.solution}`);
+        if (!hay.includes(kw)) return false;
+      }
+      return true;
+    });
+  }
+
+  function refreshLadderStudyStatsOnly() {
+    const kpiEl = document.getElementById('ladder-study-kpis');
+    if (!kpiEl) return;
+    const pool = ui.ladder.tier === 'all' ? LADDER60_QUESTIONS : LADDER60_QUESTIONS.filter(q => String(q.tier) === ui.ladder.tier);
+    const done = pool.filter(q => Boolean(state.answers[q.id])).length;
+    const ok = pool.filter(q => state.answers[q.id] === expectedAnswer(q)).length;
+    const acc = done ? Math.round((ok / done) * 100) : 0;
+    const figs = pool.filter(q => Boolean(q.figure)).length;
+    kpiEl.innerHTML = `
+      <div class="kpi"><span class="kpi-val">${done} / ${pool.length}</span><span class="kpi-lbl">Câu đã làm</span></div>
+      <div class="kpi"><span class="kpi-val">${ok}</span><span class="kpi-lbl">Câu đúng (${done ? acc + '%' : '—'})</span></div>
+      <div class="kpi"><span class="kpi-val">${figs}</span><span class="kpi-lbl">Hình vẽ vector SVG</span></div>
+      <div class="kpi"><span class="kpi-val">4 Mức</span><span class="kpi-lbl">Từ Dễ → Khó (9–10đ)</span></div>`;
+  }
+
+  function renderLadderStudyListOnly() {
+    const listEl = document.getElementById('ladder-study-list');
+    const countEl = document.getElementById('ladder-study-count');
+    if (!listEl || !countEl) return;
+    const matches = getLadderFilteredQuestions();
+    countEl.textContent = `Hiển thị ${matches.length} / ${LADDER60_QUESTIONS.length} câu Đề Phân Tầng (Dễ → Khó)`;
+    if (!matches.length) {
+      listEl.innerHTML = `
+        <div class="card" style="text-align:center; padding:40px 20px">
+          <h3 style="margin:0 0 8px">Không tìm thấy câu hỏi phù hợp</h3>
+          <p style="margin:0 0 14px; color:var(--muted)">Hãy thử chọn mức độ khác hoặc xóa từ khóa tìm kiếm.</p>
+          <button type="button" class="btn btn-primary" id="ladder-empty-reset">Đặt lại bộ lọc</button>
+        </div>`;
+      listEl.querySelector('#ladder-empty-reset').addEventListener('click', () => {
+        ui.ladder = { active: true, tier: 'all', ch: 'all', flt: 'all', q: '', revealAll: ui.ladder.revealAll };
+        renderLadderStudyView(document.getElementById('panel-exam'));
+      });
+      return;
+    }
+    listEl.innerHTML = matches.map(q => buildQuestionCardHtml(q, { mode: 'ladder' })).join('');
+    bindQuestionCardEvents(listEl, 'ladder');
+  }
+
+  function renderLadderStudyView(el) {
+    el.innerHTML = `
+      <div class="hero-card" style="background:linear-gradient(135deg, #3730a3 0%, #6d28d9 52%, #b91c1c 100%)">
+        <div class="hero-top">
+          <div style="max-width:650px">
+            <div style="font-size:0.78rem; text-transform:uppercase; letter-spacing:0.08em; opacity:0.9; font-weight:700">Lộ Trình 4 Mức Độ · Chuẩn Form 40 Video + 5 Đề CKTH1–CKTH5</div>
+            <h1 style="margin:6px 0 8px; font-size:clamp(1.25rem,2.4vw,1.72rem); font-weight:800">Đề Thi 60 Câu Phân Tầng Từ Dễ Đến Khó (LT.01–LT.60)</h1>
+            <p style="margin:0; font-size:0.9rem; opacity:0.94">60 câu hoàn toàn mới chia đều 4 mức (15 câu/mức · 20 Ch.III + 20 Ch.IV + 20 Ch.V), kèm 28 hình vẽ vector SVG sắc nét và lời giải kiểm chứng Python 100%.</p>
+          </div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap">
+            <button type="button" class="btn" id="ladder-back-lobby" style="background:rgba(255,255,255,0.16); color:#fff; border-color:rgba(255,255,255,0.38)">← Về Phòng Thi Thử</button>
+            <button type="button" class="btn" id="ladder-launch-60" style="background:#fef08a; color:#0f172a; border-color:#fde047; font-weight:800">🚀 Thi Full 60 Câu (90p)</button>
+            <button type="button" class="btn" id="ladder-reset-ans" style="background:rgba(255,255,255,0.1); color:#fff; border-color:rgba(255,255,255,0.3)">Reset bài làm 60 câu</button>
+          </div>
+        </div>
+        <div class="hero-kpis" id="ladder-study-kpis"></div>
+      </div>
+
+      <div class="toolbar">
+        <div class="toolbar-row" style="margin-bottom:10px; justify-content:space-between">
+          <div class="chip-group" id="ladder-tier-chips">
+            <button class="chip ${ui.ladder.tier === 'all' ? 'active' : ''}" data-lad-tier="all">Cả 4 mức (60)</button>
+            ${LADDER60_TIERS.map(t => `<button class="chip ${ui.ladder.tier === String(t.tier) ? 'active' : ''}" data-lad-tier="${t.tier}">${t.name} (15)</button>`).join('')}
+          </div>
+          <label class="toggle-pill"><input type="checkbox" id="ladder-reveal-all" ${ui.ladder.revealAll ? 'checked' : ''} /> Hiện tất cả lời giải</label>
+        </div>
+        <div class="toolbar-row" style="margin-bottom:10px">
+          <div class="chip-group" id="ladder-ch-chips">
+            <button class="chip ${ui.ladder.ch === 'all' ? 'active' : ''}" data-lad-ch="all">Cả 3 chương</button>
+            <button class="chip ${ui.ladder.ch === '3' ? 'active' : ''}" data-lad-ch="3">Chương III (20)</button>
+            <button class="chip ${ui.ladder.ch === '4' ? 'active' : ''}" data-lad-ch="4">Chương IV (20)</button>
+            <button class="chip ${ui.ladder.ch === '5' ? 'active' : ''}" data-lad-ch="5">Chương V (20)</button>
+          </div>
+          <div class="search-box">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+            <input id="ladder-search" class="search-input" type="search" value="${escapeAttr(ui.ladder.q)}" placeholder="Tìm mã câu (LT.46), dạng bài Gauss, Kirchhoff, bộ lọc vận tốc..." />
+          </div>
+        </div>
+        <div class="toolbar-row" style="justify-content:space-between">
+          <div class="chip-group" id="ladder-flt-chips">
+            <button class="chip ${ui.ladder.flt === 'all' ? 'active' : ''}" data-lad-flt="all">Mọi trạng thái</button>
+            <button class="chip ${ui.ladder.flt === 'unanswered' ? 'active' : ''}" data-lad-flt="unanswered">Chưa làm</button>
+            <button class="chip ${ui.ladder.flt === 'wrong' ? 'active' : ''}" data-lad-flt="wrong">Làm sai</button>
+            <button class="chip ${ui.ladder.flt === 'fig' ? 'active' : ''}" data-lad-flt="fig">Có hình vẽ SVG (28)</button>
+            <button class="chip ${ui.ladder.flt === 'bookmark' ? 'active' : ''}" data-lad-flt="bookmark">Đánh dấu</button>
+          </div>
+          <div id="ladder-study-count" style="font-size:0.84rem; color:var(--muted)"></div>
+        </div>
+      </div>
+      <div class="q-list" id="ladder-study-list"></div>`;
+
+    el.querySelector('#ladder-back-lobby').addEventListener('click', () => {
+      ui.ladder.active = false;
+      renderExamPanel();
+      window.scrollTo({ top: 0, behavior: 'instant' });
+    });
+    el.querySelector('#ladder-launch-60').addEventListener('click', () => startPresetExam('ladder60'));
+    el.querySelector('#ladder-reset-ans').addEventListener('click', () => {
+      const pool = ui.ladder.tier === 'all' ? LADDER60_QUESTIONS : LADDER60_QUESTIONS.filter(q => String(q.tier) === ui.ladder.tier);
+      const label = ui.ladder.tier === 'all' ? 'toàn bộ 60 câu Phân Tầng' : `15 câu Mức ${ui.ladder.tier}`;
+      if (!pool.some(q => state.answers[q.id] || state.locked[q.id])) {
+        showToast(`Các câu trong ${label} hiện chưa có đáp án nào được lưu.`, 'info');
+        return;
+      }
+      if (!confirm(`Reset trạng thái làm bài và khóa đáp án của ${label} để làm lại từ đầu?`)) return;
+      for (const q of pool) {
+        delete state.answers[q.id];
+        delete state.locked[q.id];
+        delete ui.collapsedSol[q.id];
+      }
+      saveState();
+      refreshLadderStudyStatsOnly();
+      renderLadderStudyListOnly();
+      showToast(`Đã reset ${label}!`, 'info');
+    });
+    el.querySelectorAll('[data-lad-tier]').forEach(c => c.addEventListener('click', () => {
+      ui.ladder.tier = c.dataset.ladTier;
+      el.querySelectorAll('[data-lad-tier]').forEach(x => x.classList.toggle('active', x.dataset.ladTier === ui.ladder.tier));
+      refreshLadderStudyStatsOnly();
+      renderLadderStudyListOnly();
+    }));
+    el.querySelectorAll('[data-lad-ch]').forEach(c => c.addEventListener('click', () => {
+      ui.ladder.ch = c.dataset.ladCh;
+      el.querySelectorAll('[data-lad-ch]').forEach(x => x.classList.toggle('active', x.dataset.ladCh === ui.ladder.ch));
+      renderLadderStudyListOnly();
+    }));
+    el.querySelectorAll('[data-lad-flt]').forEach(c => c.addEventListener('click', () => {
+      ui.ladder.flt = c.dataset.ladFlt;
+      el.querySelectorAll('[data-lad-flt]').forEach(x => x.classList.toggle('active', x.dataset.ladFlt === ui.ladder.flt));
+      renderLadderStudyListOnly();
+    }));
+    el.querySelector('#ladder-search').addEventListener('input', (e) => {
+      ui.ladder.q = e.target.value;
+      renderLadderStudyListOnly();
+    });
+    el.querySelector('#ladder-reveal-all').addEventListener('change', (e) => {
+      ui.ladder.revealAll = e.target.checked;
+      renderLadderStudyListOnly();
+    });
+
+    refreshLadderStudyStatsOnly();
+    renderLadderStudyListOnly();
+  }
+
   function renderExamPanel() {
     const el = document.getElementById('panel-exam');
     if (!ui.exam) {
       if (ui.ckth.active) {
         renderCkthStudyView(el);
+        return;
+      }
+      if (ui.ladder.active) {
+        renderLadderStudyView(el);
         return;
       }
       // Preset Lobby + CKTH1-CKTH5 Official Suite + Custom Builder + History
@@ -1799,8 +2021,40 @@
               <span>🎲 Đảo đáp án A–B–C–D</span>
             </label>
           </div>
-          <div class="exam-shuffle-hint">Áp dụng cho mọi bộ đề (kể cả CKTH1–CKTH5) & tự đảo mới khi bấm Reset.</div>
+          <div class="exam-shuffle-hint">Áp dụng cho mọi bộ đề (đề 60 câu Dễ→Khó chỉ đảo trong từng mức độ) & tự đảo mới khi bấm Reset.</div>
         </div>
+
+        <section class="ladder-showcase" id="ladder-showcase">
+          <div class="ckth-showcase-head" style="margin-bottom:10px">
+            <div>
+              <span class="badge badge-tier4">🚀 Mới · Lộ Trình 4 Mức Độ · Form Video + CKTH1–CKTH5</span>
+              <h3 style="margin:6px 0 4px; font-size:1.15rem">Đề Thi Phân Tầng 60 Câu: Từ Dễ Đến Khó (LT.01 – LT.60)</h3>
+              <p style="margin:0; font-size:0.86rem; color:var(--text-2)">Thiết kế tăng dần độ khó theo chuẩn form 40 câu trọng tâm 3 video & 5 đề CKTH1–CKTH5 (20 Ch.III · 20 Ch.IV · 20 Ch.V · 28 hình vector SVG). Khi nộp bài sẽ thống kê điểm riêng từng mức độ.</p>
+            </div>
+            <div style="display:flex; gap:8px; flex-wrap:wrap">
+              <button type="button" class="btn btn-sm btn-primary" data-preset="ladder60">🚀 Thi Full 60 Câu (90p)</button>
+              <button type="button" class="btn btn-sm" data-preset="ladder25">⚡ Thi Nhanh 25 Câu 4 Mức (45p)</button>
+              <button type="button" class="btn btn-sm" id="btn-open-ladder-study">📖 Ôn & Xem Giải 60 Câu</button>
+            </div>
+          </div>
+          <div class="ladder-tiers-grid">
+            ${LADDER60_TIERS.map(t => {
+              const tQs = LADDER60_QUESTIONS.filter(q => q.tier === t.tier);
+              const tDone = tQs.filter(q => Boolean(state.answers[q.id])).length;
+              const tOk = tQs.filter(q => state.answers[q.id] === expectedAnswer(q)).length;
+              return `
+                <button type="button" class="ladder-tier-card t${t.tier}" data-ladder-tier-study="${t.tier}">
+                  <div style="display:flex; justify-content:space-between; align-items:center; gap:6px">
+                    <span class="badge badge-${t.color}">${t.range}</span>
+                    <span style="font-size:0.74rem; color:var(--muted)">15 câu</span>
+                  </div>
+                  <div class="ladder-tier-title">${escapeAttr(t.name)}</div>
+                  <div class="ladder-tier-desc">${escapeAttr(t.desc)}</div>
+                  <div class="ladder-tier-stat">Tiến độ: ${tDone}/15 · Đúng ${tOk}</div>
+                </button>`;
+            }).join('')}
+          </div>
+        </section>
 
         <section class="ckth-showcase" id="ckth-showcase">
           <div class="ckth-showcase-head">
@@ -1928,6 +2182,19 @@
         });
       }
       el.querySelectorAll('[data-preset]').forEach(b => b.addEventListener('click', () => startPresetExam(b.dataset.preset)));
+      const openLadderStudyBtn = el.querySelector('#btn-open-ladder-study');
+      if (openLadderStudyBtn) {
+        openLadderStudyBtn.addEventListener('click', () => {
+          ui.ladder = { active: true, tier: 'all', ch: 'all', flt: 'all', q: '', revealAll: false };
+          renderExamPanel();
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+      }
+      el.querySelectorAll('[data-ladder-tier-study]').forEach(b => b.addEventListener('click', () => {
+        ui.ladder = { active: true, tier: b.dataset.ladderTierStudy, ch: 'all', flt: 'all', q: '', revealAll: false };
+        renderExamPanel();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }));
       el.querySelectorAll('[data-ckth-study]').forEach(b => b.addEventListener('click', () => {
         ui.ckth = { active: true, exam: b.dataset.ckthStudy, ch: 'all', flt: 'all', q: '', revealAll: false };
         renderExamPanel();
@@ -1959,10 +2226,21 @@
     if (ex.submitted) {
       let ok = 0;
       const chRes = { 3: { ok: 0, n: 0 }, 4: { ok: 0, n: 0 }, 5: { ok: 0, n: 0 } };
+      const tierRes = { 1: { ok: 0, n: 0 }, 2: { ok: 0, n: 0 }, 3: { ok: 0, n: 0 }, 4: { ok: 0, n: 0 } };
+      let hasTiers = false;
       for (const q of ex.questions) {
         chRes[q.chapter].n++;
-        if (ex.userAns[q.id] === expectedAnswer(q)) { ok++; chRes[q.chapter].ok++; }
+        const hit = ex.userAns[q.id] === expectedAnswer(q);
+        if (hit) { ok++; chRes[q.chapter].ok++; }
+        if (q.tier && tierRes[q.tier]) {
+          hasTiers = true;
+          tierRes[q.tier].n++;
+          if (hit) tierRes[q.tier].ok++;
+        }
       }
+      const tierBreakdownHtml = hasTiers
+        ? `<div style="display:flex; gap:6px; flex-wrap:wrap; margin-top:8px">${[1, 2, 3, 4].filter(t => tierRes[t].n > 0).map(t => `<span class="badge badge-tier${t}">Mức ${t}: ${tierRes[t].ok}/${tierRes[t].n}</span>`).join('')}</div>`
+        : '';
       const score = (ok / ex.questions.length) * 10;
       resultBanner = `
         <div class="card" style="margin-bottom:18px; border-left:5px solid ${score >= 8 ? 'var(--ok)' : (score >= 5 ? 'var(--primary)' : 'var(--err)')}">
@@ -1976,6 +2254,7 @@
                 Đúng <strong>${ok}/${ex.questions.length}</strong> câu · Thời gian làm bài: <strong>${fmtTime(ex.totalSecs - ex.remainSecs)}</strong>
                 ${[3, 4, 5].filter(c => chRes[c].n > 0).map(c => ` · Ch.${c}: ${chRes[c].ok}/${chRes[c].n}`).join('')}
               </div>
+              ${tierBreakdownHtml}
             </div>
             <div style="display:flex; gap:8px; flex-wrap:wrap">
               <label class="toggle-pill"><input type="checkbox" id="ex-only-wrong" ${ex.onlyWrong ? 'checked' : ''} /> Chỉ xem câu sai / bỏ trống</label>
@@ -2042,9 +2321,10 @@
             <div style="font-weight:800; font-size:0.9rem; line-height:1.35">${ex.title}</div>
             <button type="button" class="btn btn-sm btn-ghost" id="ex-toggle-sidebar" title="Thu gọn bảng câu hỏi để đọc đề rộng hơn" style="padding:3px 7px; flex-shrink:0">Thu gọn ❯</button>
           </div>
-          ${(ex.shuffleQ || ex.shuffleOpts) ? `
+          ${(ex.shuffleQ || ex.shuffleOpts || ex.progressive) ? `
           <div class="exam-mode-pills">
-            ${ex.shuffleQ ? '<span class="badge badge-ckth">🔀 Đảo câu</span>' : ''}
+            ${ex.progressive ? '<span class="badge badge-tier3">📈 Dễ → Khó</span>' : ''}
+            ${ex.shuffleQ ? `<span class="badge badge-ckth">${ex.progressive ? '🔀 Đảo trong mức' : '🔀 Đảo câu'}</span>` : ''}
             ${ex.shuffleOpts ? '<span class="badge badge-ckth">🎲 Đảo A–D</span>' : ''}
           </div>` : ''}
           <div id="exam-timer" class="timer-display ${timerCls}">${fmtTime(ex.remainSecs)}</div>
@@ -2413,16 +2693,19 @@
     if (ui.fcDeck === 'core') qs = CORE_QUESTIONS;
     else if (ui.fcDeck === 'core_hard') qs = HARD_QUESTIONS;
     else if (ui.fcDeck === 'ckth') qs = CKTH_QUESTIONS;
+    else if (ui.fcDeck === 'ladder60') qs = LADDER60_QUESTIONS;
     else if (ui.fcDeck === 'starred') qs = ALL_QUESTIONS.filter(q => q.starred);
     else if (ui.fcDeck === 'errata') qs = ALL_QUESTIONS.filter(q => q.errata);
-    else if (ui.fcDeck === 'wrong') qs = [...ALL_QUESTIONS, ...HARD_QUESTIONS, ...CKTH_QUESTIONS].filter(q => (state.answers[q.id] && state.answers[q.id] !== expectedAnswer(q)) || state.bookmarks[q.id]);
+    else if (ui.fcDeck === 'wrong') qs = [...ALL_QUESTIONS, ...HARD_QUESTIONS, ...CKTH_QUESTIONS, ...LADDER60_QUESTIONS].filter(q => (state.answers[q.id] && state.answers[q.id] !== expectedAnswer(q)) || state.bookmarks[q.id]);
     return qs.map(q => ({
       id: `q_${q.id}`,
-      tag: q.examCode
-        ? `${q.examCode} · Câu ${q.localNum} · Chương ${q.chapter}`
-        : (q.baseId
-            ? `${q.id} (Gốc ${q.baseId}) · Chương ${q.chapter} · Đề Khó`
-            : `Câu ${q.id} · Chương ${q.chapter}${CORE_MAP[q.id] ? ' · Video ' + CORE_MAP[q.id].time : ''}`),
+      tag: q.tier
+        ? `${q.id} · ${q.tierLabel} · Chương ${q.chapter}`
+        : (q.examCode
+            ? `${q.examCode} · Câu ${q.localNum} · Chương ${q.chapter}`
+            : (q.baseId
+                ? `${q.id} (Gốc ${q.baseId}) · Chương ${q.chapter} · Đề Khó`
+                : `Câu ${q.id} · Chương ${q.chapter}${CORE_MAP[q.id] ? ' · Video ' + CORE_MAP[q.id].time : ''}`)),
       figure: q.figure,
       img: q.img,
       front: (q.context ? `${q.context}\n\n` : '') + q.text,
@@ -2448,6 +2731,7 @@
             <p style="margin:2px 0 0; font-size:0.84rem; color:var(--muted)">Nhấn vào thẻ (hoặc phím <strong>Space</strong>) để lật, <strong>← / →</strong> đổi thẻ, <strong>1 / 2 / 3</strong> đánh giá. Đã thuộc: <strong>${mastered}/${deck.length}</strong> thẻ.</p>
           </div>
           <div class="chip-group" id="fc-decks">
+            <button class="chip ${ui.fcDeck === 'ladder60' ? 'active' : ''}" data-deck="ladder60">Đề 60 Dễ→Khó (${LADDER60_QUESTIONS.length})</button>
             <button class="chip ${ui.fcDeck === 'ckth' ? 'active' : ''}" data-deck="ckth">5 Đề CKTH (${CKTH_QUESTIONS.length})</button>
             <button class="chip ${ui.fcDeck === 'core' ? 'active' : ''}" data-deck="core">Trọng tâm Video (${CORE_QUESTIONS.length})</button>
             <button class="chip ${ui.fcDeck === 'core_hard' ? 'active' : ''}" data-deck="core_hard">Đề Khó Nâng Cao (${HARD_QUESTIONS.length})</button>

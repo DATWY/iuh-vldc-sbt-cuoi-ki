@@ -693,6 +693,58 @@ button { cursor: pointer; }
   margin-bottom: 10px;
 }
 
+/* 4-Tier Difficulty Badges (60-Question Progressive Exam) */
+.badge-tier1 { background: rgba(16, 185, 129, 0.14); color: #047857; border: 1px solid rgba(16, 185, 129, 0.35); }
+.badge-tier2 { background: rgba(37, 99, 235, 0.12); color: #1d4ed8; border: 1px solid rgba(37, 99, 235, 0.34); }
+.badge-tier3 { background: rgba(217, 119, 6, 0.14); color: #b45309; border: 1px solid rgba(217, 119, 6, 0.36); }
+.badge-tier4 { background: rgba(220, 38, 38, 0.14); color: #b91c1c; border: 1px solid rgba(220, 38, 38, 0.36); }
+[data-theme="dark"] .badge-tier1 { background: rgba(52, 211, 153, 0.15); color: #6ee7b7; border-color: rgba(52, 211, 153, 0.38); }
+[data-theme="dark"] .badge-tier2 { background: rgba(96, 165, 250, 0.15); color: #93c5fd; border-color: rgba(96, 165, 250, 0.38); }
+[data-theme="dark"] .badge-tier3 { background: rgba(251, 191, 36, 0.15); color: #fcd34d; border-color: rgba(251, 191, 36, 0.38); }
+[data-theme="dark"] .badge-tier4 { background: rgba(248, 113, 113, 0.16); color: #fca5a5; border-color: rgba(248, 113, 113, 0.4); }
+
+/* 60-Question Progressive Easy->Hard Showcase */
+.ladder-showcase {
+  background: linear-gradient(135deg, rgba(67, 56, 202, 0.08) 0%, rgba(185, 28, 28, 0.07) 100%);
+  border: 1.5px solid rgba(67, 56, 202, 0.3);
+  border-radius: 16px;
+  padding: 20px;
+  margin-bottom: 22px;
+}
+[data-theme="dark"] .ladder-showcase {
+  background: linear-gradient(135deg, rgba(99, 102, 241, 0.12) 0%, rgba(239, 68, 68, 0.1) 100%);
+  border-color: rgba(129, 140, 248, 0.35);
+}
+.ladder-tiers-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 14px;
+}
+.ladder-tier-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 11px;
+  padding: 12px 13px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  text-align: left;
+  cursor: pointer;
+  transition: transform 0.14s ease, border-color 0.14s ease, box-shadow 0.14s ease;
+}
+.ladder-tier-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow);
+}
+.ladder-tier-card.t1 { border-top: 4px solid #059669; }
+.ladder-tier-card.t2 { border-top: 4px solid #2563eb; }
+.ladder-tier-card.t3 { border-top: 4px solid #d97706; }
+.ladder-tier-card.t4 { border-top: 4px solid #dc2626; }
+.ladder-tier-title { font-weight: 800; font-size: 0.92rem; color: var(--text); }
+.ladder-tier-desc { font-size: 0.78rem; color: var(--muted); line-height: 1.4; }
+.ladder-tier-stat { font-size: 0.76rem; font-weight: 700; font-family: var(--font-mono); color: var(--text-2); margin-top: auto; padding-top: 4px; }
+
 .ckth-showcase {
   background: linear-gradient(135deg, rgba(15, 118, 110, 0.08) 0%, rgba(29, 78, 216, 0.08) 100%);
   border: 1.5px solid rgba(15, 118, 110, 0.28);
@@ -890,6 +942,8 @@ button { cursor: pointer; }
 }
 .exam-sidebar {
   position: sticky; top: 112px;
+  max-height: calc(100vh - 128px);
+  display: flex; flex-direction: column;
   background: var(--surface); border: 1px solid var(--border);
   border-radius: var(--radius); padding: 16px;
   box-shadow: var(--shadow-sm);
@@ -944,6 +998,8 @@ button { cursor: pointer; }
 .timer-display.danger { color: var(--err); background: var(--err-soft); border-color: var(--err-border); }
 .nav-matrix {
   display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; margin: 12px 0;
+  flex: 1 1 auto; min-height: 90px; max-height: calc(100vh - 380px);
+  overflow-y: auto; padding-right: 4px; align-content: start;
 }
 .nav-cell {
   height: 34px; border-radius: 7px; border: 1px solid var(--border-strong);
@@ -1077,11 +1133,12 @@ button { cursor: pointer; }
   .lab-card { grid-template-columns: 1fr; }
   .grid-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .ckth-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .ladder-tiers-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 768px) {
   html { font-size: calc(14.5px * var(--ui-scale, 1.15)); }
   .container { padding: 0 12px; }
-  .grid-2, .grid-3, .grid-4, .opt-grid, .ckth-grid { grid-template-columns: 1fr; }
+  .grid-2, .grid-3, .grid-4, .opt-grid, .ckth-grid, .ladder-tiers-grid { grid-template-columns: 1fr; }
   .q-body-grid { grid-template-columns: 1fr; }
   .fig-box { max-width: 100%; width: 100%; }
   .topic-row { grid-template-columns: 1fr 70px; }
