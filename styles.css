@@ -661,6 +661,16 @@ button { cursor: pointer; }
   color: #5eead4;
   border-color: rgba(45, 212, 191, 0.35);
 }
+.badge-ot {
+  background: rgba(124, 58, 237, 0.11);
+  color: #6d28d9;
+  border: 1px solid rgba(124, 58, 237, 0.32);
+}
+[data-theme="dark"] .badge-ot {
+  background: rgba(167, 139, 250, 0.16);
+  color: #c4b5fd;
+  border-color: rgba(167, 139, 250, 0.38);
+}
 
 /* Official CKTH1-CKTH5 Exam Suite Showcase */
 .exam-shuffle-bar {
@@ -768,6 +778,25 @@ button { cursor: pointer; }
   display: grid;
   grid-template-columns: repeat(5, minmax(0, 1fr));
   gap: 12px;
+}
+.ot-showcase {
+  background: linear-gradient(135deg, rgba(124, 58, 237, 0.08) 0%, rgba(15, 118, 110, 0.07) 100%);
+  border: 1.5px solid rgba(124, 58, 237, 0.3);
+  border-radius: 16px;
+  padding: 20px;
+  margin-bottom: 22px;
+}
+[data-theme="dark"] .ot-showcase {
+  background: linear-gradient(135deg, rgba(139, 92, 246, 0.12) 0%, rgba(20, 184, 166, 0.1) 100%);
+  border-color: rgba(167, 139, 250, 0.35);
+}
+.ot-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+.ckth-card.ot-card {
+  border-top-color: #7c3aed;
 }
 .ckth-card {
   background: var(--surface);
@@ -1133,12 +1162,13 @@ button { cursor: pointer; }
   .lab-card { grid-template-columns: 1fr; }
   .grid-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .ckth-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .ot-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .ladder-tiers-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 768px) {
   html { font-size: calc(14.5px * var(--ui-scale, 1.15)); }
   .container { padding: 0 12px; }
-  .grid-2, .grid-3, .grid-4, .opt-grid, .ckth-grid, .ladder-tiers-grid { grid-template-columns: 1fr; }
+  .grid-2, .grid-3, .grid-4, .opt-grid, .ckth-grid, .ot-grid, .ladder-tiers-grid { grid-template-columns: 1fr; }
   .q-body-grid { grid-template-columns: 1fr; }
   .fig-box { max-width: 100%; width: 100%; }
   .topic-row { grid-template-columns: 1fr 70px; }

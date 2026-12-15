@@ -11,10 +11,13 @@
   const CKTH_EXAMS = window.SBT_CKTH_EXAMS || [];
   const CKTH_QUESTIONS = window.SBT_CKTH_QUESTIONS || [];
   const CKTH_EXAM_MAP = Object.fromEntries(CKTH_EXAMS.map(ex => [ex.code.toLowerCase(), ex]));
+  const OT_EXAMS = window.SBT_OT_EXAMS || [];
+  const OT_QUESTIONS = window.SBT_OT_QUESTIONS || [];
+  const OT_EXAM_MAP = Object.fromEntries(OT_EXAMS.map(ex => [ex.code.toLowerCase(), ex]));
   const LADDER60_TIERS = window.SBT_LADDER60_TIERS || [];
   const LADDER60_QUESTIONS = window.SBT_LADDER60 || [];
   const HARD_MAP_BY_BASE = Object.fromEntries(HARD_QUESTIONS.map(q => [q.baseId, q]));
-  const Q_MAP = Object.fromEntries([...ALL_QUESTIONS, ...HARD_QUESTIONS, ...CKTH_QUESTIONS, ...LADDER60_QUESTIONS].map(q => [q.id, q]));
+  const Q_MAP = Object.fromEntries([...ALL_QUESTIONS, ...HARD_QUESTIONS, ...CKTH_QUESTIONS, ...OT_QUESTIONS, ...LADDER60_QUESTIONS].map(q => [q.id, q]));
   const CORE_VIDEO_LIST = window.SBT_CORE_VIDEO_LIST || [];
   const CORE_MAP = window.SBT_CORE_MAP || {};
   const CORE_QUESTIONS = CORE_VIDEO_LIST.map(item => Q_MAP[item.id]).filter(Boolean);
@@ -191,6 +194,7 @@
     wb: { ch: 'all', section: 'all', flt: 'all', q: '', page: 1, perPage: 20, revealAll: false },
     core: { set: 'video', ch: 'all', flt: 'all', q: '', revealAll: false, openAlerts: {} },
     ckth: { active: false, exam: 'all', ch: 'all', flt: 'all', q: '', revealAll: false },
+    ot: { active: false, exam: 'all', ch: 'all', flt: 'all', q: '', revealAll: false },
     ladder: { active: false, tier: 'all', ch: 'all', flt: 'all', q: '', revealAll: false },
     collapsedSol: {},
     theoryCh: 3,
@@ -362,9 +366,10 @@
         <div>
           <div class="hero-eyebrow">Đại học Công nghiệp TP.HCM · Vật Lý Đại Cương</div>
           <h2>Hệ Thống Ôn Thi Cuối Kỳ Toàn Diện Từ Sách Bài Tập</h2>
-          <p>Toàn bộ <strong>259 câu trắc nghiệm SBT</strong>, <strong>${st.coreTotal} câu trọng tâm 3 video</strong>, <strong>5 đề CKTH1–CKTH5 chính thức (${CKTH_QUESTIONS.length} câu + ảnh gốc)</strong> và <strong>92 hình vẽ vector</strong> — lời giải kiểm chứng Python 100%.</p>
+          <p>Toàn bộ <strong>259 câu trắc nghiệm SBT</strong>, <strong>${st.coreTotal} câu trọng tâm 3 video</strong>, <strong>5 đề CKTH1–CKTH5 (${CKTH_QUESTIONS.length} câu)</strong>, <strong>4 đề Ôn Tập chuẩn form (${OT_QUESTIONS.length} câu · 48 SVG)</strong> và <strong>Đề 60 câu Dễ→Khó</strong> — lời giải kiểm chứng Python 100%.</p>
           <div class="hero-cta-row">
-            <button class="btn btn-primary" id="dash-open-ladder">🚀 Đề 60 Câu: Dễ → Khó</button>
+            <button class="btn btn-primary" id="dash-open-ot">✨ Bộ 4 Đề Ôn Tập OT1–OT4 (${OT_QUESTIONS.length} câu)</button>
+            <button class="btn" id="dash-open-ladder">🚀 Đề 60 Câu: Dễ → Khó</button>
             <button class="btn" id="dash-open-ckth">🎯 Bộ 5 Đề CKTH1–CKTH5 (${CKTH_QUESTIONS.length} câu)</button>
             <button class="btn" id="dash-open-core">★ Ôn Thi Trọng Tâm (${st.coreTotal} câu Video)</button>
             <button class="btn" id="dash-start-exam">Thi thử chuẩn IUH (25 câu · 45p)</button>
@@ -429,6 +434,10 @@
           <div class="card">
             <h3 style="margin:0 0 12px; font-size:1.02rem">Lộ trình ôn tập thông minh</h3>
             <div style="display:flex; flex-direction:column; gap:9px">
+              <button class="btn" style="justify-content:space-between; border-color:rgba(124,58,237,0.42); background:rgba(124,58,237,0.08)" id="dash-quick-ot">
+                <span><strong>✨ Bộ 4 Đề Ôn Tập Chuẩn Form CKTH (OT1–OT4 · 100 câu · 48 SVG)</strong></span>
+                <span class="badge badge-ot">${OT_QUESTIONS.filter(q => Boolean(state.answers[q.id])).length}/${OT_QUESTIONS.length}</span>
+              </button>
               <button class="btn" style="justify-content:space-between; border-color:rgba(67,56,202,0.42); background:rgba(67,56,202,0.08)" id="dash-quick-ladder">
                 <span><strong>🚀 Đề Phân Tầng 60 Câu Từ Dễ Đến Khó (4 Mức · Video + CKTH)</strong></span>
                 <span class="badge badge-tier2">${LADDER60_QUESTIONS.filter(q => Boolean(state.answers[q.id])).length}/${LADDER60_QUESTIONS.length}</span>
@@ -476,10 +485,12 @@
       </div>
     `;
 
-    el.querySelector('#dash-open-ladder').addEventListener('click', () => { ui.ckth.active = false; ui.ladder.active = false; ui.exam = null; switchTab('exam'); });
-    el.querySelector('#dash-quick-ladder').addEventListener('click', () => { ui.ckth.active = false; ui.ladder = { active: true, tier: 'all', ch: 'all', flt: 'all', q: '', revealAll: false }; ui.exam = null; switchTab('exam'); });
-    el.querySelector('#dash-open-ckth').addEventListener('click', () => { ui.ckth.active = false; ui.ladder.active = false; ui.exam = null; switchTab('exam'); });
-    el.querySelector('#dash-quick-ckth').addEventListener('click', () => { ui.ckth.active = false; ui.ladder.active = false; ui.exam = null; switchTab('exam'); });
+    el.querySelector('#dash-open-ot').addEventListener('click', () => { ui.ckth.active = false; ui.ot.active = false; ui.ladder.active = false; ui.exam = null; switchTab('exam'); });
+    el.querySelector('#dash-quick-ot').addEventListener('click', () => { ui.ckth.active = false; ui.ladder.active = false; ui.ot = { active: true, exam: 'all', ch: 'all', flt: 'all', q: '', revealAll: false }; ui.exam = null; switchTab('exam'); });
+    el.querySelector('#dash-open-ladder').addEventListener('click', () => { ui.ckth.active = false; ui.ot.active = false; ui.ladder.active = false; ui.exam = null; switchTab('exam'); });
+    el.querySelector('#dash-quick-ladder').addEventListener('click', () => { ui.ckth.active = false; ui.ot.active = false; ui.ladder = { active: true, tier: 'all', ch: 'all', flt: 'all', q: '', revealAll: false }; ui.exam = null; switchTab('exam'); });
+    el.querySelector('#dash-open-ckth').addEventListener('click', () => { ui.ckth.active = false; ui.ot.active = false; ui.ladder.active = false; ui.exam = null; switchTab('exam'); });
+    el.querySelector('#dash-quick-ckth').addEventListener('click', () => { ui.ckth.active = false; ui.ot.active = false; ui.ladder.active = false; ui.exam = null; switchTab('exam'); });
     el.querySelector('#dash-open-core').addEventListener('click', () => switchTab('core'));
     el.querySelector('#dash-quick-core').addEventListener('click', () => switchTab('core'));
     el.querySelector('#dash-start-exam').addEventListener('click', () => { switchTab('exam'); startPresetExam('iuh_final'); });
@@ -912,13 +923,13 @@
   }
 
   function buildQuestionCardHtml(q, opts = {}) {
-    const mode = opts.mode || 'workbook'; // 'workbook' | 'core' | 'ckth' | 'ladder' | 'exam' | 'review'
-    const isPractice = mode === 'workbook' || mode === 'core' || mode === 'ckth' || mode === 'ladder';
+    const mode = opts.mode || 'workbook'; // 'workbook' | 'core' | 'ckth' | 'ot' | 'ladder' | 'exam' | 'review'
+    const isPractice = mode === 'workbook' || mode === 'core' || mode === 'ckth' || mode === 'ot' || mode === 'ladder';
     const correctAns = expectedAnswer(q);
     const chosen = isPractice ? state.answers[q.id] : opts.chosen;
     const isExamLocked = mode === 'exam' && Boolean(opts.examLocked);
     const isPracLocked = isPractice && Boolean(state.locked[q.id]);
-    const revealAllMode = mode === 'core' ? ui.core.revealAll : (mode === 'ckth' ? ui.ckth.revealAll : (mode === 'ladder' ? ui.ladder.revealAll : ui.wb.revealAll));
+    const revealAllMode = mode === 'core' ? ui.core.revealAll : (mode === 'ckth' ? ui.ckth.revealAll : (mode === 'ot' ? ui.ot.revealAll : (mode === 'ladder' ? ui.ladder.revealAll : ui.wb.revealAll)));
     const revealed = mode === 'review' || isExamLocked || (isPractice && (Boolean(chosen) || isPracLocked || revealAllMode));
     const isOptDisabled = mode === 'review' || isExamLocked || (isPractice && (Boolean(chosen) || isPracLocked || revealAllMode));
     const solVisible = revealed && !ui.collapsedSol[q.id];
@@ -990,7 +1001,7 @@
       ? `<span class="badge badge-core" title="Câu trọng tâm trong video Chương ${q.chapter}">★ Video Ch.${q.chapter} · ${coreInfo.time}</span>`
       : '';
     const ckthBadge = (q.examCode && mode !== 'exam')
-      ? `<span class="badge badge-ckth">Đề ${escapeAttr(q.examCode)} · Mã ${escapeAttr(q.paperId)}</span>`
+      ? `<span class="badge ${q.examCode.startsWith('OT') ? 'badge-ot' : 'badge-ckth'}">Đề ${escapeAttr(q.examCode)} · ${q.examCode.startsWith('OT') ? escapeAttr(q.paperId) : 'Mã ' + escapeAttr(q.paperId)}</span>`
       : '';
     const tierBadge = q.tier
       ? `<span class="badge badge-tier${q.tier}">${escapeAttr(q.tierLabel)}</span>`
@@ -1186,8 +1197,8 @@
       btn.addEventListener('click', () => {
         const qid = btn.dataset.qid, opt = btn.dataset.opt;
         const cardEl = btn.closest('.q-card');
-        if (mode === 'workbook' || mode === 'core' || mode === 'ckth' || mode === 'ladder') {
-          const revealAllMode = mode === 'core' ? ui.core.revealAll : (mode === 'ckth' ? ui.ckth.revealAll : (mode === 'ladder' ? ui.ladder.revealAll : ui.wb.revealAll));
+        if (mode === 'workbook' || mode === 'core' || mode === 'ckth' || mode === 'ot' || mode === 'ladder') {
+          const revealAllMode = mode === 'core' ? ui.core.revealAll : (mode === 'ckth' ? ui.ckth.revealAll : (mode === 'ot' ? ui.ot.revealAll : (mode === 'ladder' ? ui.ladder.revealAll : ui.wb.revealAll)));
           if (state.answers[qid] || state.locked[qid] || revealAllMode) {
             showToast('Câu này đã xem/chốt đáp án — không được phép sửa đáp án.', 'err');
             return;
@@ -1221,6 +1232,15 @@
               window.scrollTo({ top: y, behavior: 'instant' });
             } else {
               replaceCardInPlace(cardEl, Q_MAP[qid], { mode: 'ckth' });
+            }
+          } else if (mode === 'ot') {
+            refreshOtStudyStatsOnly();
+            if (ui.ot.flt === 'unanswered' || ui.ot.flt === 'wrong') {
+              const y = window.scrollY;
+              renderOtStudyListOnly();
+              window.scrollTo({ top: y, behavior: 'instant' });
+            } else {
+              replaceCardInPlace(cardEl, Q_MAP[qid], { mode: 'ot' });
             }
           } else {
             refreshLadderStudyStatsOnly();
@@ -1293,6 +1313,8 @@
           replaceCardInPlace(cardEl, Q_MAP[id], { mode: 'core' });
         } else if (mode === 'ckth') {
           replaceCardInPlace(cardEl, Q_MAP[id], { mode: 'ckth' });
+        } else if (mode === 'ot') {
+          replaceCardInPlace(cardEl, Q_MAP[id], { mode: 'ot' });
         } else if (mode === 'ladder') {
           replaceCardInPlace(cardEl, Q_MAP[id], { mode: 'ladder' });
         } else if (mode === 'review' && ui.exam) {
@@ -1312,8 +1334,8 @@
       btn.addEventListener('click', () => {
         const qid = btn.dataset.toggleSol;
         const cardEl = btn.closest('.q-card');
-        if (mode === 'workbook' || mode === 'core' || mode === 'ckth' || mode === 'ladder') {
-          const revealAllMode = mode === 'core' ? ui.core.revealAll : (mode === 'ckth' ? ui.ckth.revealAll : (mode === 'ladder' ? ui.ladder.revealAll : ui.wb.revealAll));
+        if (mode === 'workbook' || mode === 'core' || mode === 'ckth' || mode === 'ot' || mode === 'ladder') {
+          const revealAllMode = mode === 'core' ? ui.core.revealAll : (mode === 'ckth' ? ui.ckth.revealAll : (mode === 'ot' ? ui.ot.revealAll : (mode === 'ladder' ? ui.ladder.revealAll : ui.wb.revealAll)));
           const alreadyRevealed = Boolean(state.answers[qid] || state.locked[qid] || revealAllMode);
           if (!alreadyRevealed) {
             state.locked[qid] = true;
@@ -1321,6 +1343,7 @@
             saveState();
             if (mode === 'core') refreshCoreSummaryOnly();
             else if (mode === 'ckth') refreshCkthStudyStatsOnly();
+            else if (mode === 'ot') refreshOtStudyStatsOnly();
             else if (mode === 'ladder') refreshLadderStudyStatsOnly();
             replaceCardInPlace(cardEl, Q_MAP[qid], { mode });
             showToast(`Đã xem đáp án Câu ${qid} — khóa chọn/sửa đáp án câu này.`, 'info');
@@ -1410,6 +1433,23 @@
       title = ex.title;
       mins = ex.mins || 45;
       qs = ex.questionIds.map(id => Q_MAP[id]).filter(Boolean);
+    } else if (OT_EXAM_MAP[presetId]) {
+      const ex = OT_EXAM_MAP[presetId];
+      title = ex.title;
+      mins = ex.mins || 45;
+      qs = ex.questionIds.map(id => Q_MAP[id]).filter(Boolean);
+    } else if (presetId === 'ot_mix25') {
+      title = 'Đề Trộn 25 Câu Từ Bộ 4 Đề Ôn Tập OT1–OT4';
+      mins = 45;
+      qs = [
+        ...shuffle(OT_QUESTIONS.filter(q => q.chapter === 3)).slice(0, 9),
+        ...shuffle(OT_QUESTIONS.filter(q => q.chapter === 4)).slice(0, 8),
+        ...shuffle(OT_QUESTIONS.filter(q => q.chapter === 5)).slice(0, 8)
+      ];
+    } else if (presetId === 'ot_all100') {
+      title = 'Tổng Ôn Trọn Bộ 4 Đề Ôn Tập OT1–OT4 (100 câu)';
+      mins = 120;
+      qs = OT_QUESTIONS.slice();
     } else if (presetId === 'ckth_mix25') {
       title = 'Đề Trộn 25 Câu Từ Bộ 5 Đề CKTH1–CKTH5';
       mins = 45;
@@ -1516,6 +1556,7 @@
 
   function launchExam(title, qs, mins, presetId = null) {
     ui.ckth.active = false;
+    ui.ot.active = false;
     ui.ladder.active = false;
     const doShufQ = Boolean(state.examShuffleQ);
     const doShufO = Boolean(state.examShuffleOpts);
@@ -1783,6 +1824,169 @@
     renderCkthStudyListOnly();
   }
 
+  function getOtFilteredQuestions() {
+    const kw = normText(ui.ot.q.trim());
+    return OT_QUESTIONS.filter(q => {
+      if (ui.ot.exam !== 'all' && q.examCode !== ui.ot.exam) return false;
+      if (ui.ot.ch !== 'all' && String(q.chapter) !== ui.ot.ch) return false;
+      const chosen = state.answers[q.id];
+      if (ui.ot.flt === 'img' && !(q.figure || q.img)) return false;
+      if (ui.ot.flt === 'unanswered' && chosen) return false;
+      if (ui.ot.flt === 'wrong' && (!chosen || chosen === expectedAnswer(q))) return false;
+      if (ui.ot.flt === 'bookmark' && !state.bookmarks[q.id]) return false;
+      if (kw) {
+        const hay = normText(`${q.id} ${q.examCode} ${q.section} ${q.text} ${q.options.A} ${q.options.B} ${q.options.C} ${q.options.D} ${q.solution}`);
+        if (!hay.includes(kw)) return false;
+      }
+      return true;
+    });
+  }
+
+  function refreshOtStudyStatsOnly() {
+    const kpiEl = document.getElementById('ot-study-kpis');
+    if (!kpiEl) return;
+    const pool = ui.ot.exam === 'all' ? OT_QUESTIONS : OT_QUESTIONS.filter(q => q.examCode === ui.ot.exam);
+    const done = pool.filter(q => Boolean(state.answers[q.id])).length;
+    const ok = pool.filter(q => state.answers[q.id] === expectedAnswer(q)).length;
+    const acc = done ? Math.round((ok / done) * 100) : 0;
+    const imgs = pool.filter(q => Boolean(q.figure || q.img)).length;
+    kpiEl.innerHTML = `
+      <div class="kpi"><span class="kpi-val">${done} / ${pool.length}</span><span class="kpi-lbl">Câu đã làm</span></div>
+      <div class="kpi"><span class="kpi-val">${ok}</span><span class="kpi-lbl">Câu đúng (${done ? acc + '%' : '—'})</span></div>
+      <div class="kpi"><span class="kpi-val">${imgs}</span><span class="kpi-lbl">Hình vẽ SVG sắc nét</span></div>
+      <div class="kpi"><span class="kpi-val">9·8·8</span><span class="kpi-lbl">Ma trận Ch.III–IV–V</span></div>`;
+  }
+
+  function renderOtStudyListOnly() {
+    const listEl = document.getElementById('ot-study-list');
+    const countEl = document.getElementById('ot-study-count');
+    if (!listEl || !countEl) return;
+    const matches = getOtFilteredQuestions();
+    countEl.textContent = `Hiển thị ${matches.length} / ${OT_QUESTIONS.length} câu bộ đề Ôn Tập OT1–OT4`;
+    if (!matches.length) {
+      listEl.innerHTML = `
+        <div class="card" style="text-align:center; padding:40px 20px">
+          <h3 style="margin:0 0 8px">Không tìm thấy câu hỏi phù hợp</h3>
+          <p style="margin:0 0 14px; color:var(--muted)">Hãy thử chọn lại mã đề, chương hoặc xóa từ khóa tìm kiếm.</p>
+          <button type="button" class="btn btn-primary" id="ot-empty-reset">Đặt lại bộ lọc</button>
+        </div>`;
+      listEl.querySelector('#ot-empty-reset').addEventListener('click', () => {
+        ui.ot = { active: true, exam: 'all', ch: 'all', flt: 'all', q: '', revealAll: ui.ot.revealAll };
+        renderOtStudyView(document.getElementById('panel-exam'));
+      });
+      return;
+    }
+    listEl.innerHTML = matches.map(q => buildQuestionCardHtml(q, { mode: 'ot' })).join('');
+    bindQuestionCardEvents(listEl, 'ot');
+  }
+
+  function renderOtStudyView(el) {
+    const curExam = ui.ot.exam !== 'all' ? OT_EXAM_MAP[ui.ot.exam.toLowerCase()] : null;
+    const heading = curExam ? `Ôn Tập Chi Tiết: ${curExam.title}` : 'Kho Ôn Tập Bộ 4 Đề Chuẩn Form CKTH (OT1–OT4 · 100 câu)';
+    const examBtnLabel = curExam ? `Thi thử ${curExam.code} (45p)` : 'Thi đề trộn 25 câu Ôn Tập (45p)';
+    const examBtnPreset = curExam ? curExam.code.toLowerCase() : 'ot_mix25';
+
+    el.innerHTML = `
+      <div class="hero-card" style="background:linear-gradient(135deg, #6d28d9 0%, #4338ca 52%, #0f766e 100%)">
+        <div class="hero-top">
+          <div style="max-width:640px">
+            <div style="font-size:0.78rem; text-transform:uppercase; letter-spacing:0.08em; opacity:0.9; font-weight:700">Bộ 4 Đề Ôn Tập Chuẩn Form CKTH · Kiểm Chứng Python 100%</div>
+            <h1 style="margin:6px 0 8px; font-size:clamp(1.25rem,2.4vw,1.72rem); font-weight:800">${escapeAttr(heading)}</h1>
+            <p style="margin:0; font-size:0.9rem; opacity:0.94">100 câu hỏi mới không trùng lặp CKTH1–CKTH5, giữ đúng văn phong đề thi thật IUH (9 Ch.III · 8 Ch.IV · 8 Ch.V), 48 hình vẽ vector SVG siêu nét và lời giải kiểm chứng Python.</p>
+          </div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap">
+            <button type="button" class="btn" id="ot-back-lobby" style="background:rgba(255,255,255,0.16); color:#fff; border-color:rgba(255,255,255,0.38)">← Về Phòng Thi Thử</button>
+            <button type="button" class="btn" id="ot-launch-exam" style="background:#fef08a; color:#0f172a; border-color:#fde047; font-weight:800">${escapeAttr(examBtnLabel)}</button>
+            <button type="button" class="btn" id="ot-reset-ans" style="background:rgba(255,255,255,0.1); color:#fff; border-color:rgba(255,255,255,0.3)">Reset bài làm Ôn Tập</button>
+          </div>
+        </div>
+        <div class="hero-kpis" id="ot-study-kpis"></div>
+      </div>
+
+      <div class="toolbar">
+        <div class="toolbar-row" style="margin-bottom:10px; justify-content:space-between">
+          <div class="chip-group" id="ot-exam-chips">
+            <button class="chip ${ui.ot.exam === 'all' ? 'active' : ''}" data-ot-ex="all">Tất cả 4 đề (100)</button>
+            ${OT_EXAMS.map(ex => `<button class="chip ${ui.ot.exam === ex.code ? 'active' : ''}" data-ot-ex="${ex.code}">${ex.code} (25 câu)</button>`).join('')}
+          </div>
+          <label class="toggle-pill"><input type="checkbox" id="ot-reveal-all" ${ui.ot.revealAll ? 'checked' : ''} /> Hiện tất cả lời giải</label>
+        </div>
+        <div class="toolbar-row" style="margin-bottom:10px">
+          <div class="chip-group" id="ot-ch-chips">
+            <button class="chip ${ui.ot.ch === 'all' ? 'active' : ''}" data-ot-ch="all">Cả 3 chương</button>
+            <button class="chip ${ui.ot.ch === '3' ? 'active' : ''}" data-ot-ch="3">Chương III (36)</button>
+            <button class="chip ${ui.ot.ch === '4' ? 'active' : ''}" data-ot-ch="4">Chương IV (32)</button>
+            <button class="chip ${ui.ot.ch === '5' ? 'active' : ''}" data-ot-ch="5">Chương V (32)</button>
+          </div>
+          <div class="search-box">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+            <input id="ot-search" class="search-input" type="search" value="${escapeAttr(ui.ot.q)}" placeholder="Tìm mã câu (vd: OT1.06), từ khóa Kirchhoff, Gauss, Lorentz..." />
+          </div>
+        </div>
+        <div class="toolbar-row" style="justify-content:space-between">
+          <div class="chip-group" id="ot-flt-chips">
+            <button class="chip ${ui.ot.flt === 'all' ? 'active' : ''}" data-ot-flt="all">Mọi trạng thái</button>
+            <button class="chip ${ui.ot.flt === 'unanswered' ? 'active' : ''}" data-ot-flt="unanswered">Chưa làm</button>
+            <button class="chip ${ui.ot.flt === 'wrong' ? 'active' : ''}" data-ot-flt="wrong">Làm sai</button>
+            <button class="chip ${ui.ot.flt === 'img' ? 'active' : ''}" data-ot-flt="img">Có hình vẽ SVG (48)</button>
+            <button class="chip ${ui.ot.flt === 'bookmark' ? 'active' : ''}" data-ot-flt="bookmark">Đánh dấu</button>
+          </div>
+          <div id="ot-study-count" style="font-size:0.84rem; color:var(--muted)"></div>
+        </div>
+      </div>
+      <div class="q-list" id="ot-study-list"></div>`;
+
+    el.querySelector('#ot-back-lobby').addEventListener('click', () => {
+      ui.ot.active = false;
+      renderExamPanel();
+      window.scrollTo({ top: 0, behavior: 'instant' });
+    });
+    el.querySelector('#ot-launch-exam').addEventListener('click', () => startPresetExam(examBtnPreset));
+    el.querySelector('#ot-reset-ans').addEventListener('click', () => {
+      const pool = ui.ot.exam === 'all' ? OT_QUESTIONS : OT_QUESTIONS.filter(q => q.examCode === ui.ot.exam);
+      const label = ui.ot.exam === 'all' ? 'toàn bộ 100 câu Ôn Tập OT1–OT4' : `25 câu đề ${ui.ot.exam}`;
+      if (!pool.some(q => state.answers[q.id] || state.locked[q.id])) {
+        showToast(`Các câu trong ${label} hiện chưa có đáp án nào được lưu.`, 'info');
+        return;
+      }
+      if (!confirm(`Reset trạng thái làm bài và khóa đáp án của ${label} để làm lại từ đầu?`)) return;
+      for (const q of pool) {
+        delete state.answers[q.id];
+        delete state.locked[q.id];
+        delete ui.collapsedSol[q.id];
+      }
+      saveState();
+      refreshOtStudyStatsOnly();
+      renderOtStudyListOnly();
+      showToast(`Đã reset ${label}!`, 'info');
+    });
+    el.querySelectorAll('[data-ot-ex]').forEach(c => c.addEventListener('click', () => {
+      ui.ot.exam = c.dataset.otEx;
+      renderOtStudyView(el);
+    }));
+    el.querySelectorAll('[data-ot-ch]').forEach(c => c.addEventListener('click', () => {
+      ui.ot.ch = c.dataset.otCh;
+      el.querySelectorAll('[data-ot-ch]').forEach(x => x.classList.toggle('active', x.dataset.otCh === ui.ot.ch));
+      renderOtStudyListOnly();
+    }));
+    el.querySelectorAll('[data-ot-flt]').forEach(c => c.addEventListener('click', () => {
+      ui.ot.flt = c.dataset.otFlt;
+      el.querySelectorAll('[data-ot-flt]').forEach(x => x.classList.toggle('active', x.dataset.otFlt === ui.ot.flt));
+      renderOtStudyListOnly();
+    }));
+    el.querySelector('#ot-search').addEventListener('input', (e) => {
+      ui.ot.q = e.target.value;
+      renderOtStudyListOnly();
+    });
+    el.querySelector('#ot-reveal-all').addEventListener('change', (e) => {
+      ui.ot.revealAll = e.target.checked;
+      renderOtStudyListOnly();
+    });
+
+    refreshOtStudyStatsOnly();
+    renderOtStudyListOnly();
+  }
+
   function getLadderFilteredQuestions() {
     const kw = normText(ui.ladder.q.trim());
     return LADDER60_QUESTIONS.filter(q => {
@@ -1950,11 +2154,42 @@
         renderCkthStudyView(el);
         return;
       }
+      if (ui.ot.active) {
+        renderOtStudyView(el);
+        return;
+      }
       if (ui.ladder.active) {
         renderLadderStudyView(el);
         return;
       }
-      // Preset Lobby + CKTH1-CKTH5 Official Suite + Custom Builder + History
+      // Preset Lobby + OT1-OT4 Practice Suite + CKTH1-CKTH5 Official Suite + Custom Builder + History
+      const otCardsHtml = OT_EXAMS.map(ex => {
+        const lastAttempt = state.examHistory.find(h => h.title === ex.title);
+        const doneCount = ex.questionIds.filter(id => Boolean(state.answers[id])).length;
+        const scoreBadge = lastAttempt
+          ? `<div class="ckth-score-bar has-score">Gần nhất: ${lastAttempt.score.toFixed(2)}/10 (${lastAttempt.correct}/${lastAttempt.total})</div>`
+          : `<div class="ckth-score-bar">Tiến độ: ${doneCount}/${ex.count} câu đã làm</div>`;
+        return `
+          <div class="ckth-card ot-card">
+            <div>
+              <div class="ckth-card-top">
+                <span class="badge badge-ot">Ôn tập chuẩn form</span>
+                <span class="ckth-room">Mới 100%</span>
+              </div>
+              <div class="ckth-code">${escapeAttr(ex.code)}</div>
+              <div class="ckth-meta-row" style="margin:6px 0 8px">
+                <span class="ckth-meta-pill">${ex.count} câu · ${ex.mins}p</span>
+                <span class="ckth-meta-pill">${ex.imgCount} hình SVG</span>
+                <span class="ckth-meta-pill">9·8·8</span>
+              </div>
+              ${scoreBadge}
+            </div>
+            <div class="ckth-card-actions">
+              <button type="button" class="btn btn-sm btn-primary" data-preset="${ex.code.toLowerCase()}">Thi thử</button>
+              <button type="button" class="btn btn-sm" data-ot-study="${ex.code}">Ôn & giải</button>
+            </div>
+          </div>`;
+      }).join('');
       const ckthCardsHtml = CKTH_EXAMS.map(ex => {
         const lastAttempt = state.examHistory.find(h => h.title === ex.title);
         const doneCount = ex.questionIds.filter(id => Boolean(state.answers[id])).length;
@@ -2054,6 +2289,22 @@
                 </button>`;
             }).join('')}
           </div>
+        </section>
+
+        <section class="ot-showcase" id="ot-showcase">
+          <div class="ckth-showcase-head">
+            <div>
+              <span class="badge badge-ot">✨ Mới bổ sung · Bộ Đề Ôn Tập Chuẩn Form CKTH</span>
+              <h3 style="margin:6px 0 4px; font-size:1.15rem">Bộ 4 Đề Ôn Tập OT1 – OT4 (100 Câu Mới · 48 Hình Vẽ Vector SVG)</h3>
+              <p style="margin:0; font-size:0.86rem; color:var(--text-2)">Biên soạn mới hoàn toàn theo sát cấu trúc và văn phong đề thi thật CKTH1–CKTH5 (25 câu/đề · 9 Ch.III · 8 Ch.IV · 8 Ch.V · 12 SVG sắc nét/đề), hỗ trợ đảo câu & đảo đáp án A–D, kiểm chứng Python 100%.</p>
+            </div>
+            <div style="display:flex; gap:8px; flex-wrap:wrap">
+              <button type="button" class="btn btn-sm btn-primary" data-preset="ot_mix25">🎲 Trộn 25 câu Ôn Tập (45p)</button>
+              <button type="button" class="btn btn-sm" id="btn-open-ot-study">📖 Ôn & xem lời giải 100 câu</button>
+              <button type="button" class="btn btn-sm" data-preset="ot_all100">Thi trọn bộ 100 câu</button>
+            </div>
+          </div>
+          <div class="ot-grid">${otCardsHtml}</div>
         </section>
 
         <section class="ckth-showcase" id="ckth-showcase">
@@ -2204,6 +2455,19 @@
       if (openCkthStudyBtn) {
         openCkthStudyBtn.addEventListener('click', () => {
           ui.ckth = { active: true, exam: 'all', ch: 'all', flt: 'all', q: '', revealAll: false };
+          renderExamPanel();
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+      }
+      el.querySelectorAll('[data-ot-study]').forEach(b => b.addEventListener('click', () => {
+        ui.ot = { active: true, exam: b.dataset.otStudy, ch: 'all', flt: 'all', q: '', revealAll: false };
+        renderExamPanel();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }));
+      const openOtStudyBtn = el.querySelector('#btn-open-ot-study');
+      if (openOtStudyBtn) {
+        openOtStudyBtn.addEventListener('click', () => {
+          ui.ot = { active: true, exam: 'all', ch: 'all', flt: 'all', q: '', revealAll: false };
           renderExamPanel();
           window.scrollTo({ top: 0, behavior: 'smooth' });
         });
