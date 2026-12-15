@@ -1504,7 +1504,7 @@
       mins = 30;
       qs = shuffle(window[`SBT_CH${ch}`]).slice(0, 20);
     } else if (presetId === 'mistakes') {
-      const pool = ALL_QUESTIONS.filter(q => {
+      const pool = [...ALL_QUESTIONS, ...HARD_QUESTIONS, ...CKTH_QUESTIONS, ...OT_QUESTIONS, ...LADDER60_QUESTIONS].filter(q => {
         const a = state.answers[q.id];
         return (a && a !== expectedAnswer(q)) || state.bookmarks[q.id];
       });
@@ -2956,11 +2956,12 @@
     let qs = [];
     if (ui.fcDeck === 'core') qs = CORE_QUESTIONS;
     else if (ui.fcDeck === 'core_hard') qs = HARD_QUESTIONS;
+    else if (ui.fcDeck === 'ot') qs = OT_QUESTIONS;
     else if (ui.fcDeck === 'ckth') qs = CKTH_QUESTIONS;
     else if (ui.fcDeck === 'ladder60') qs = LADDER60_QUESTIONS;
     else if (ui.fcDeck === 'starred') qs = ALL_QUESTIONS.filter(q => q.starred);
     else if (ui.fcDeck === 'errata') qs = ALL_QUESTIONS.filter(q => q.errata);
-    else if (ui.fcDeck === 'wrong') qs = [...ALL_QUESTIONS, ...HARD_QUESTIONS, ...CKTH_QUESTIONS, ...LADDER60_QUESTIONS].filter(q => (state.answers[q.id] && state.answers[q.id] !== expectedAnswer(q)) || state.bookmarks[q.id]);
+    else if (ui.fcDeck === 'wrong') qs = [...ALL_QUESTIONS, ...HARD_QUESTIONS, ...CKTH_QUESTIONS, ...OT_QUESTIONS, ...LADDER60_QUESTIONS].filter(q => (state.answers[q.id] && state.answers[q.id] !== expectedAnswer(q)) || state.bookmarks[q.id]);
     return qs.map(q => ({
       id: `q_${q.id}`,
       tag: q.tier
@@ -2995,6 +2996,7 @@
             <p style="margin:2px 0 0; font-size:0.84rem; color:var(--muted)">Nhấn vào thẻ (hoặc phím <strong>Space</strong>) để lật, <strong>← / →</strong> đổi thẻ, <strong>1 / 2 / 3</strong> đánh giá. Đã thuộc: <strong>${mastered}/${deck.length}</strong> thẻ.</p>
           </div>
           <div class="chip-group" id="fc-decks">
+            <button class="chip ${ui.fcDeck === 'ot' ? 'active' : ''}" data-deck="ot">4 Đề Ôn Tập (${OT_QUESTIONS.length})</button>
             <button class="chip ${ui.fcDeck === 'ladder60' ? 'active' : ''}" data-deck="ladder60">Đề 60 Dễ→Khó (${LADDER60_QUESTIONS.length})</button>
             <button class="chip ${ui.fcDeck === 'ckth' ? 'active' : ''}" data-deck="ckth">5 Đề CKTH (${CKTH_QUESTIONS.length})</button>
             <button class="chip ${ui.fcDeck === 'core' ? 'active' : ''}" data-deck="core">Trọng tâm Video (${CORE_QUESTIONS.length})</button>

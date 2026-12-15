@@ -816,6 +816,9 @@ button { cursor: pointer; }
   border-color: #0f766e;
   box-shadow: var(--shadow);
 }
+.ckth-card.ot-card:hover {
+  border-color: #7c3aed;
+}
 .ckth-card-top {
   display: flex;
   justify-content: space-between;
